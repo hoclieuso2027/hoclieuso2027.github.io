@@ -26,6 +26,24 @@ NHAP HOC LIEU
 
   Ba con so tren trang chu tu dem, khong go tay.
 
+GIONG DOC CHO PHU HUYNH
+  Trong tab "Danh cho phu huynh" co nut "Nghe doc".
+  Thu tu uu tien:
+    1. Ban thu giong co giao  -> ro rang nhat, chay duoc tren moi may
+    2. Giong may cua dien thoai -> tu dong dung khi chua co ban thu
+    3. Khong co ca hai         -> hien dong nhac doc chu o ngay duoi,
+                                  khong de nut hong tro ra
+
+  Cach them ban thu giong co giao:
+    Thu bang dien thoai, luu file mp3, dat ten theo tuan,
+    vi du  tuan-03.mp3 , bo vao thu muc  audio
+    Roi mo index.html, tim dong  const GHIAM={
+    bo dau // o dau dong va sua lai, vi du:
+       3:'audio/tuan-03.mp3',
+       4:'audio/tuan-04.mp3'
+
+  Nen thu them ban tieng dan toc cua dia phuong neu co nguoi doc duoc.
+
 IN PHIEU GUI VE NHA
   Vao tab "Danh cho phu huynh", chon tuan, bam "In phieu gui ve nha".
   Mot trang A4 duoc 4 phieu. Cat theo net dut.

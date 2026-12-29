@@ -58,6 +58,10 @@ main{padding:22px 0 60px}
 .note{background:#dba75d22;border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 10px 10px 0;font-size:14px;margin:14px 0}
 .empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
 .btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 18px;background:var(--teal);color:#fff;cursor:pointer}
+.btn-nghe{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:15px;border:2px solid var(--teal);border-radius:999px;padding:10px 20px;background:var(--paper);color:var(--teal);cursor:pointer;margin:10px 0 2px}
+.btn-nghe[aria-pressed=true]{background:var(--teal);color:#fff}
+.btn-nghe .ic{font-size:18px;line-height:1}
+.nghe-tt{font-size:13px;color:var(--muted);margin-bottom:4px;min-height:1.3em}
 footer{background:var(--forest);color:#cfddd8;padding:18px 0;font-size:13px}
 .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:620px){.howto{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero h2{font-size:23px}}
@@ -169,6 +173,14 @@ const LOAI={phieu:'Phiếu bài tập',baigiang:'Bài giảng điện tử',troc
 const ANHLOAI={phieu:'images/loai-phieu-bai-tap.jpg',baigiang:'images/loai-bai-giang.jpg',
  trochoi:'images/loai-tro-choi.jpg',deon:'images/loai-de-on-tap.jpg',video:'images/loai-video.jpg'};
 
+/* ===== BẢN THU GIỌNG CÔ GIÁO THEO TUẦN (nếu có) =====
+   Thu bằng điện thoại, đặt tên theo tuần, bỏ vào thư mục audio.
+   Không có bản thu thì để trống, trang sẽ tự dùng giọng máy. */
+const GHIAM={
+  // 3:'audio/tuan-03.mp3',
+  // 4:'audio/tuan-04.mp3'
+};
+
 /* ===== SỬA Ở ĐÂY: mỗi học liệu một dòng ===== */
 const HOCLIEU=[
  {id:'HL001',ten:'Phép cộng có nhớ trong phạm vi 100',mon:'toan',tuan:3,loai:'phieu',gv:'...',ngay:'2027-02-10',link:'#',nha:'Cùng con đếm 20 hạt ngô rồi tách thành hai phần, nói to kết quả.'},
@@ -229,12 +241,16 @@ function veTuan(){
   const ds=HOCLIEU.filter(h=>String(h.tuan)===t);
   $('ph-noidung').innerHTML=ds.length?`<div class="week"><h3>Tuần ${t} — việc ôn ở nhà</h3>
     <p style="color:var(--muted);font-size:14px">Mỗi việc khoảng 5 phút, dùng đồ vật sẵn có trong nhà, không cần mua gì thêm.</p>
+    <button class="btn-nghe" id="btn-nghe" aria-pressed="false"><span class="ic">▶</span><span id="nghe-chu">Nghe đọc</span></button>
+    <div class="nghe-tt" id="nghe-tt" aria-live="polite"></div>
     ${ds.map(h=>`<div class="task"><img src="${anh(h)}" width="68" height="68" loading="lazy" alt="">
       <div><b>${esc(h.ten)}</b><p>${esc(h.nha||'')}</p>
       <a href="${esc(h.link)}" style="color:var(--teal);font-weight:600;font-size:14px">Mở bài của con</a></div></div>`).join('')}
     </div>`:'<div class="empty">Tuần này chưa có bài gửi về nhà.</div>';
   const n=ds.length;
+  dungDoc();
   const dsViec=ds.map(h=>`<li><b>${esc(h.ten)}</b><br>${esc(h.nha||'')}</li>`).join('');
+  const bn=$('btn-nghe'); if(bn)bn.onclick=nhanNghe;
   $('sheet').innerHTML=Array.from({length:4},()=>`<div class="phieu">
     <h4>Tuần này con học gì</h4><div class="tuan">TUẦN ${t}</div>
     <img class="qr" src="images/ma-qr.png" alt="">
@@ -245,6 +261,72 @@ function veTuan(){
 }
 $('p-tuan').addEventListener('change',veTuan);
 $('btn-in').onclick=()=>window.print();
+
+/* ---------- nghe đọc ---------- */
+let amThanh=null, dangDoc=false;
+function dungDoc(){
+  if(amThanh){try{amThanh.pause()}catch(e){} amThanh=null}
+  if('speechSynthesis'in window){try{speechSynthesis.cancel()}catch(e){}}
+  dangDoc=false; capNhatNut();
+}
+function capNhatNut(){
+  const b=$('btn-nghe'); if(!b)return;
+  b.setAttribute('aria-pressed',String(dangDoc));
+  b.querySelector('.ic').textContent=dangDoc?'■':'▶';
+  $('nghe-chu').textContent=dangDoc?'Dừng':'Nghe đọc';
+}
+function giongViet(){
+  const v=(('speechSynthesis'in window)?speechSynthesis.getVoices():[])||[];
+  return v.find(x=>(x.lang||'').toLowerCase().replace('_','-').startsWith('vi'));
+}
+if('speechSynthesis'in window){try{speechSynthesis.getVoices()}catch(e){}}
+function loiDoc(t){
+  const ds=HOCLIEU.filter(h=>String(h.tuan)===String(t));
+  let s='Tuần '+t+'. Có '+ds.length+' việc ôn ở nhà. ';
+  ds.forEach((h,i)=>{s+='Việc thứ '+(i+1)+'. '+h.ten+'. '+(h.nha||'')+' '});
+  return s;
+}
+function docBangMay(t){
+  const v=giongViet();
+  const chay=(voice)=>{
+    const u=new SpeechSynthesisUtterance(loiDoc(t));
+    u.lang='vi-VN'; if(voice)u.voice=voice; u.rate=.86;
+    u.onend=()=>{dangDoc=false;capNhatNut();$('nghe-tt').textContent='Đã đọc xong.'};
+    u.onerror=()=>{dangDoc=false;capNhatNut();$('nghe-tt').textContent='Không đọc được. Cô giáo đọc giúp hoặc xem chữ ở dưới.'};
+    dangDoc=true;capNhatNut();
+    $('nghe-tt').textContent='Đang đọc bằng giọng máy của điện thoại.';
+    speechSynthesis.speak(u);
+  };
+  if(v){chay(v);return}
+  $('nghe-tt').textContent='Đang tìm giọng tiếng Việt trên máy...';
+  let xong=false;
+  const thu=()=>{
+    if(xong)return; xong=true;
+    const v2=giongViet();
+    if(v2){chay(v2)}
+    else{dangDoc=false;capNhatNut();
+      $('nghe-tt').textContent='Máy này chưa có giọng tiếng Việt. Các việc ôn đã ghi bằng chữ ở ngay dưới.'}
+  };
+  speechSynthesis.addEventListener('voiceschanged',thu,{once:true});
+  setTimeout(thu,1400);
+}
+function nhanNghe(){
+  const t=$('p-tuan').value;
+  if(dangDoc){dungDoc();$('nghe-tt').textContent='';return}
+  const f=GHIAM[t]||GHIAM[Number(t)];
+  if(f){
+    amThanh=new Audio(f);
+    amThanh.onended=()=>{dangDoc=false;capNhatNut();$('nghe-tt').textContent='Đã đọc xong.'};
+    amThanh.onerror=()=>{$('nghe-tt').textContent='Không mở được bản thu, chuyển sang giọng máy.';docBangMay(t)};
+    dangDoc=true;capNhatNut();
+    $('nghe-tt').textContent='Đang phát bản thu giọng cô giáo.';
+    amThanh.play().catch(()=>{amThanh=null;docBangMay(t)});
+    return;
+  }
+  if(!('speechSynthesis'in window)){
+    $('nghe-tt').textContent='Máy này không đọc được. Các việc ôn đã ghi bằng chữ ở ngay dưới.';return}
+  docBangMay(t);
+}
 veTuan();
 </script>
 </body></html>
