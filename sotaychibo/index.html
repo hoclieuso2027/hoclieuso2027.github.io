@@ -689,7 +689,7 @@ var MENU=[["dashboard","▦","Tổng quan"],["members","♟","Đảng viên"],["
   ["reports","▤","Báo cáo"],["checks","✓","Kiểm tra"],["meetings","◷","Sinh hoạt"],
   ["age","★","Tuổi Đảng"],["tasks","☷","Nhiệm vụ"],["settings","⚙","Cài đặt"]];
 var DUOI=[["dashboard","▦","Tổng quan"],["members","♟","Đảng viên"],["fees","₫","Đảng phí"],
-  ["meetings","◷","Sinh hoạt"],["settings","⚙","Thêm"]];
+  ["meetings","◷","Sinh hoạt"],["__menu","☰","Thêm"]];
 var VE={dashboard:trangTongQuan,members:trangDangVien,fees:trangDangPhi,reports:trangBaoCao,
   checks:trangKiemTra,meetings:trangSinhHoat,age:trangTuoiDang,tasks:trangNhiemVu,settings:trangCaiDat};
 
@@ -697,7 +697,7 @@ function ve(){
   $("#menu").innerHTML=MENU.map(function(m){return '<button data-trang="'+m[0]+'"'+(m[0]===trang?' class="chon"':"")+
     '><span class="bt">'+m[1]+"</span>"+m[2]+"</button>"}).join("");
   $("#day-duoi").innerHTML=DUOI.map(function(m){return '<button data-trang="'+m[0]+'"'+
-    ((m[0]===trang||(m[0]==="settings"&&["reports","checks","age","tasks","settings"].indexOf(trang)>=0))?' class="chon"':"")+
+    ((m[0]===trang||(m[0]==="__menu"&&["reports","checks","age","tasks","settings"].indexOf(trang)>=0))?' class="chon"':"")+
     '><span class="bt">'+m[1]+"</span>"+m[2]+"</button>"}).join("");
   $("#ten-don-vi").textContent=(dl.settings.org||"CHI BỘ").toUpperCase();
   $("#duong-dan").textContent=(MENU.filter(function(m){return m[0]===trang})[0]||MENU[0])[2];
@@ -850,7 +850,8 @@ function xuatCSV(){
 
 /* ---------- khởi động ---------- */
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-trang]"); if(t){sang(t.dataset.trang);return}
+  var t=e.target.closest("[data-trang]");
+  if(t){ if(t.dataset.trang==="__menu"){$("#menu-ben").classList.toggle("mo");return} sang(t.dataset.trang);return}
   var d=e.target.closest("[data-dong]"); if(d){$("#"+d.dataset.dong).close();return}
 });
 $("#nut-menu").onclick=function(){$("#menu-ben").classList.toggle("mo")};
