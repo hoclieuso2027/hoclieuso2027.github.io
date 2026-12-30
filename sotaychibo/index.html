@@ -337,7 +337,7 @@ var CHUYEN_DE=["Xây dựng nghị quyết năm","Học tập và làm theo Bác
 function duLieuMau(){
   var nam=new Date().getFullYear();
   return {
-    settings:{org:"Chi bộ thôn Tân Phong",parent:"Đảng bộ xã Đông Hải",secretary:"Trần Văn Lâm",
+    settings:{org:"Chi bộ thôn xx",parent:"Đảng bộ xã xx",secretary:"Trần Văn Lâm",
       date:homNay(),opening:1485000,quarter:Math.floor(new Date().getMonth()/3)+1},
     members:TEN.map(function(n,i){return{id:"ĐV"+String(i+1).padStart(2,"0"),name:n,birth:SINH[i],joined:VAO[i],
       group:HUU.indexOf(i)>=0?"Hưu trí":VIEN.indexOf(i)>=0?"Viên chức":CONG.indexOf(i)>=0?"Công chức":"Nông dân",
