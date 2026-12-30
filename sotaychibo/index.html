@@ -296,6 +296,9 @@ var ng=function(s){return s?s.split("-").reverse().join("/"):""};
 var homNay=function(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 var ma=function(){return Math.random().toString(36).slice(2,10)};
 var cong=function(a){return a.reduce(function(s,v){return s+Number(v||0)},0)};
+function lucNao(s){var d=new Date(s);if(isNaN(d))return "";
+  return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear()+
+    " lúc "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
 function banhMi(t){var e=$("#banh-mi");e.textContent=t;e.classList.add("hien");
   clearTimeout(banhMi.t);banhMi.t=setTimeout(function(){e.classList.remove("hien")},2400)}
 
@@ -388,9 +391,10 @@ function datTT(chu,kieu){
 }
 
 /* ---------- đọc dữ liệu ---------- */
+function dauDoc(){var h={Accept:"application/vnd.github+json"},k=layKhoa();if(k)h.Authorization="Bearer "+k;return h}
 function tai(imLang){
   if(!imLang)datTT("Đang tải…","");
-  return fetch(API+"?ref="+KHO.nhanh+"&t="+Date.now(),{cache:"no-store",headers:{Accept:"application/vnd.github+json"}})
+  return fetch(API+"?ref="+KHO.nhanh+"&t="+Date.now(),{cache:"no-store",headers:dauDoc()})
   .then(function(r){if(!r.ok)throw new Error("api "+r.status);return r.json()})
   .then(function(j){
     var o=chuan(JSON.parse(giai64(j.content)));
@@ -420,7 +424,7 @@ function danhDau(){ luuDem(); if(!quyen)return;
   choLuu=true; datTT("Có thay đổi chưa lưu","cho");
   clearTimeout(hen); hen=setTimeout(day,1500);
 }
-function day(){
+function day(lanHai){
   if(!quyen||dangLuu||!choLuu)return Promise.resolve(false);
   dangLuu=true; datTT("Đang lưu lên mạng…","cho");
   var noi=JSON.stringify(Object.assign({},dl,{capNhat:new Date().toISOString()}),null,1);
@@ -437,6 +441,11 @@ function day(){
   .then(function(j){ sha=j.content.sha; choLuu=false; luuDem();
     datTT("Đã lưu lên mạng","ok"); banhMi("Đã lưu. Ai quét mã QR cũng thấy số liệu mới."); return true})
   .catch(function(e){
+    if(e.message==="lech"&&!sha&&!lanHai){
+      return fetch(API+"?ref="+KHO.nhanh+"&t="+Date.now(),{cache:"no-store",headers:dauDoc()})
+        .then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.sha)sha=j.sha;return "thulai"})
+        .catch(function(){datTT("Chưa lưu được","loi");return false});
+    }
     if(e.message==="lech"){ datTT("Dữ liệu trên mạng đã đổi","loi");
       banhMi("Trên mạng có bản mới hơn. Hãy bấm Tải lại rồi nhập lại phần vừa sửa."); }
     else if(e.message==="khoa"){ quyen=false; datTT("Mã quản trị không dùng được","loi");
@@ -444,7 +453,7 @@ function day(){
     else { datTT("Chưa lưu được · đã giữ trên máy","loi"); banhMi("Mất mạng. Số liệu vẫn giữ trên máy, lát nữa bấm Lưu lên mạng."); }
     return false;
   })
-  .then(function(k){dangLuu=false;return k});
+  .then(function(k){dangLuu=false;if(k==="thulai")return day(true);return k});
 }
 
 /* ---------- tính toán ---------- */
@@ -508,7 +517,8 @@ function trangTongQuan(){
 
   return '<div class="bia"><div class="nhan">BÁO CÁO TỔNG HỢP CÔNG TÁC CHI BỘ</div>'+
     "<h1>"+esc(dl.settings.org)+"</h1><p>"+esc(dl.settings.parent)+" · Bí thư: "+esc(dl.settings.secretary)+"</p>"+
-    "<small>Ngày báo cáo: "+ng(dl.settings.date)+"　|　Quý "+dl.settings.quarter+" / "+nam()+"</small></div>"+
+    "<small>Ngày báo cáo: "+ng(dl.settings.date)+"　|　Quý "+dl.settings.quarter+" / "+nam()+
+    (dl.capNhat?"　|　Số liệu cập nhật "+lucNao(dl.capNhat):"")+"</small></div>"+
   '<div class="chi-so">'+[
     oSo("Tổng đảng viên",dl.members.length,"người trong danh sách"),
     oSo("Đã thu quý "+dl.settings.quarter,so(tongNop())+" đ","đảng phí đã nộp"),
@@ -748,10 +758,22 @@ function moKhoa(){
   if(g)g.onclick=function(){datKhoa("");quyen=false;$("#ht-khoa").close();ve();datTT("Đang ở chế độ xem","");banhMi("Đã gỡ mã. Máy này chỉ xem.")};
 }
 $("#luu-khoa").addEventListener("click",function(){
-  var v=($("#o-khoa").value||"").trim();
+  var v=($("#o-khoa").value||"").trim(), n=$("#luu-khoa");
   if(!v){banhMi("Hãy dán mã quản trị vào ô trống.");return}
-  datKhoa(v); quyen=true; $("#ht-khoa").close(); ve();
-  datTT("Đã mở quyền sửa","ok"); banhMi("Đã mở quyền sửa trên máy này.");
+  n.disabled=true; n.textContent="Đang kiểm tra mã…";
+  fetch("https://api.github.com/repos/"+KHO.owner+"/"+KHO.repo,
+      {headers:{Authorization:"Bearer "+v,Accept:"application/vnd.github+json"}})
+  .then(function(r){return r.ok?r.json():Promise.reject(new Error("sai"))})
+  .then(function(j){
+    if(!(j.permissions&&j.permissions.push))throw new Error("thieu");
+    datKhoa(v); quyen=true; $("#ht-khoa").close(); ve();
+    datTT("Đã mở quyền sửa","ok"); banhMi("Đã mở quyền sửa trên máy này.");
+  })
+  .catch(function(e){
+    banhMi(e.message==="thieu"?"Mã này chỉ xem được, chưa đủ quyền sửa. Hãy tạo lại mã và tích ô public_repo."
+      :"Mã không đúng hoặc đã hết hạn. Hãy tạo mã mới rồi dán lại.");
+  })
+  .then(function(){n.disabled=false;n.textContent="Mở quyền sửa"});
 });
 
 /* ---------- gắn sự kiện sau mỗi lần vẽ ---------- */
