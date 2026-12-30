@@ -1,0 +1,681 @@
+{
+ "settings": {
+  "org": "Chi bộ thôn Tân Phong",
+  "parent": "Đảng bộ xã Đông Hải",
+  "secretary": "Trần Văn Lâm",
+  "date": "2026-12-30",
+  "opening": 1485000,
+  "quarter": 4
+ },
+ "members": [
+  {
+   "id": "ĐV01",
+   "name": "Trần Văn Lâm",
+   "birth": 1962,
+   "joined": "1986-05-19",
+   "group": "Hưu trí",
+   "rate": 45000,
+   "pay": [
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV02",
+   "name": "Nguyễn Thị Mai",
+   "birth": 1970,
+   "joined": "1996-02-03",
+   "group": "Viên chức",
+   "rate": 82000,
+   "pay": [
+    82000,
+    82000,
+    82000,
+    82000,
+    82000,
+    82000,
+    82000,
+    82000,
+    82000,
+    82000,
+    82000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV03",
+   "name": "Lê Hữu Tuấn",
+   "birth": 1980,
+   "joined": "2004-09-02",
+   "group": "Công chức",
+   "rate": 95000,
+   "pay": [
+    95000,
+    95000,
+    95000,
+    95000,
+    95000,
+    95000,
+    95000,
+    95000,
+    95000,
+    95000,
+    95000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV04",
+   "name": "Phạm Ngọc Sơn",
+   "birth": 1950,
+   "joined": "1976-11-07",
+   "group": "Hưu trí",
+   "rate": 38000,
+   "pay": [
+    38000,
+    38000,
+    38000,
+    38000,
+    38000,
+    38000,
+    38000,
+    38000,
+    38000,
+    38000,
+    38000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV05",
+   "name": "Hoàng Thị Lan",
+   "birth": 1985,
+   "joined": "2010-06-12",
+   "group": "Viên chức",
+   "rate": 78000,
+   "pay": [
+    78000,
+    78000,
+    78000,
+    78000,
+    78000,
+    78000,
+    78000,
+    78000,
+    78000,
+    78000,
+    78000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV06",
+   "name": "Vũ Mạnh Cường",
+   "birth": 1957,
+   "joined": "1982-02-03",
+   "group": "Hưu trí",
+   "rate": 42000,
+   "pay": [
+    42000,
+    42000,
+    42000,
+    42000,
+    42000,
+    42000,
+    42000,
+    42000,
+    42000,
+    42000,
+    42000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV07",
+   "name": "Đặng Thị Nhung",
+   "birth": 1989,
+   "joined": "2014-03-26",
+   "group": "Viên chức",
+   "rate": 71000,
+   "pay": [
+    71000,
+    71000,
+    71000,
+    71000,
+    71000,
+    71000,
+    71000,
+    71000,
+    71000,
+    71000,
+    71000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV08",
+   "name": "Bùi Đức Trung",
+   "birth": 1977,
+   "joined": "1997-01-20",
+   "group": "Nông dân",
+   "rate": 10000,
+   "pay": [
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV09",
+   "name": "Đỗ Thị Thanh",
+   "birth": 1960,
+   "joined": "1987-05-19",
+   "group": "Hưu trí",
+   "rate": 40000,
+   "pay": [
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV10",
+   "name": "Ngô Văn Dũng",
+   "birth": 1990,
+   "joined": "2018-08-15",
+   "group": "Công chức",
+   "rate": 88000,
+   "pay": [
+    88000,
+    88000,
+    88000,
+    88000,
+    88000,
+    88000,
+    88000,
+    88000,
+    88000,
+    88000,
+    88000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV11",
+   "name": "Dương Thị Lý",
+   "birth": 1947,
+   "joined": "1972-02-10",
+   "group": "Hưu trí",
+   "rate": 36000,
+   "pay": [
+    36000,
+    36000,
+    36000,
+    36000,
+    36000,
+    36000,
+    36000,
+    36000,
+    36000,
+    36000,
+    36000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV12",
+   "name": "Lý Văn Chiến",
+   "birth": 1981,
+   "joined": "2001-12-22",
+   "group": "Nông dân",
+   "rate": 10000,
+   "pay": [
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV13",
+   "name": "Trịnh Thu Trang",
+   "birth": 1985,
+   "joined": "2012-07-01",
+   "group": "Công chức",
+   "rate": 91000,
+   "pay": [
+    91000,
+    91000,
+    91000,
+    91000,
+    91000,
+    91000,
+    91000,
+    91000,
+    91000,
+    91000,
+    91000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV14",
+   "name": "Mai Văn Tiến",
+   "birth": 1976,
+   "joined": "1998-03-08",
+   "group": "Viên chức",
+   "rate": 84000,
+   "pay": [
+    84000,
+    84000,
+    84000,
+    84000,
+    84000,
+    84000,
+    84000,
+    84000,
+    84000,
+    84000,
+    84000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV15",
+   "name": "Tạ Thị Vân",
+   "birth": 1954,
+   "joined": "1979-09-02",
+   "group": "Hưu trí",
+   "rate": 41000,
+   "pay": [
+    41000,
+    41000,
+    41000,
+    41000,
+    41000,
+    41000,
+    41000,
+    41000,
+    41000,
+    41000,
+    41000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV16",
+   "name": "Phan Hữu Nghĩa",
+   "birth": 1993,
+   "joined": "2021-03-26",
+   "group": "Viên chức",
+   "rate": 66000,
+   "pay": [
+    66000,
+    66000,
+    66000,
+    66000,
+    66000,
+    66000,
+    66000,
+    66000,
+    66000,
+    66000,
+    66000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV17",
+   "name": "Hà Thị Oanh",
+   "birth": 1992,
+   "joined": "2019-05-19",
+   "group": "Nông dân",
+   "rate": 10000,
+   "pay": [
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    0
+   ]
+  },
+  {
+   "id": "ĐV18",
+   "name": "Trần Minh Quân",
+   "birth": 1978,
+   "joined": "1999-11-15",
+   "group": "Công chức",
+   "rate": 45000,
+   "pay": [
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    45000,
+    0
+   ]
+  }
+ ],
+ "expenses": [
+  350000,
+  620000,
+  280000,
+  410000,
+  760000,
+  310000,
+  540000,
+  830000,
+  905000,
+  460000,
+  680000,
+  520000
+ ],
+ "checks": [
+  {
+   "id": "ujzde8gx",
+   "title": "Kiểm tra chấp hành Điều lệ Đảng",
+   "type": "Kiểm tra",
+   "owner": "Trần Văn Lâm",
+   "date": "2026-03-15",
+   "done": "Hoàn thành"
+  },
+  {
+   "id": "d6ncf10e",
+   "title": "Giám sát việc đóng đảng phí quý I",
+   "type": "Giám sát",
+   "owner": "Nguyễn Thị Mai",
+   "date": "2026-04-10",
+   "done": "Hoàn thành"
+  },
+  {
+   "id": "pf91dhod",
+   "title": "Kiểm tra nền nếp sinh hoạt chi bộ",
+   "type": "Kiểm tra",
+   "owner": "Lê Hữu Tuấn",
+   "date": "2026-05-20",
+   "done": "Hoàn thành"
+  },
+  {
+   "id": "zdoc9is0",
+   "title": "Giám sát học tập và làm theo Bác",
+   "type": "Giám sát",
+   "owner": "Trần Văn Lâm",
+   "date": "2026-06-30",
+   "done": "Hoàn thành"
+  },
+  {
+   "id": "j8ht9lgm",
+   "title": "Kiểm tra thu, chi quỹ chi bộ",
+   "type": "Kiểm tra",
+   "owner": "Nguyễn Thị Mai",
+   "date": "2026-08-25",
+   "done": "Hoàn thành"
+  },
+  {
+   "id": "xg9edn58",
+   "title": "Giám sát đảng viên nơi cư trú",
+   "type": "Giám sát",
+   "owner": "Lê Hữu Tuấn",
+   "date": "2026-10-15",
+   "done": "Hoàn thành"
+  },
+  {
+   "id": "1u33xtpl",
+   "title": "Kiểm tra thực hiện nghị quyết năm",
+   "type": "Kiểm tra",
+   "owner": "Trần Văn Lâm",
+   "date": "2026-11-20",
+   "done": "Chưa hoàn thành"
+  },
+  {
+   "id": "pft75v2s",
+   "title": "Giám sát kiểm điểm cuối năm",
+   "type": "Giám sát",
+   "owner": "Nguyễn Thị Mai",
+   "date": "2026-12-31",
+   "done": "Chưa hoàn thành"
+  }
+ ],
+ "meetings": [
+  {
+   "id": "eh60kvj5",
+   "period": "T1",
+   "title": "Xây dựng nghị quyết năm",
+   "date": "2026-01-05",
+   "owner": "Trần Văn Lâm",
+   "attendance": 15,
+   "status": "Đã họp"
+  },
+  {
+   "id": "0ce9uvw5",
+   "period": "T2",
+   "title": "Học tập và làm theo Bác",
+   "date": "2026-02-05",
+   "owner": "Nguyễn Thị Mai",
+   "attendance": 16,
+   "status": "Đã họp"
+  },
+  {
+   "id": "3efr4edt",
+   "period": "T3",
+   "title": "Phát triển đảng viên mới",
+   "date": "2026-03-05",
+   "owner": "Lê Hữu Tuấn",
+   "attendance": 17,
+   "status": "Đã họp"
+  },
+  {
+   "id": "2sywb3wk",
+   "period": "T4",
+   "title": "Xây dựng nông thôn mới",
+   "date": "2026-04-05",
+   "owner": "Phạm Ngọc Sơn",
+   "attendance": 18,
+   "status": "Đã họp"
+  },
+  {
+   "id": "h5dnsipz",
+   "period": "T5",
+   "title": "Đạo đức, phong cách Hồ Chí Minh",
+   "date": "2026-05-05",
+   "owner": "Hoàng Thị Lan",
+   "attendance": 15,
+   "status": "Đã họp"
+  },
+  {
+   "id": "z5fk2z9r",
+   "period": "T6",
+   "title": "Sơ kết công tác 6 tháng",
+   "date": "2026-06-05",
+   "owner": "Vũ Mạnh Cường",
+   "attendance": 16,
+   "status": "Đã họp"
+  },
+  {
+   "id": "i19r0wyo",
+   "period": "T7",
+   "title": "Đền ơn đáp nghĩa ở cơ sở",
+   "date": "2026-07-05",
+   "owner": "Trần Văn Lâm",
+   "attendance": 17,
+   "status": "Đã họp"
+  },
+  {
+   "id": "jfljooa5",
+   "period": "T8",
+   "title": "Chuyển đổi số ở khu dân cư",
+   "date": "2026-08-05",
+   "owner": "Nguyễn Thị Mai",
+   "attendance": 18,
+   "status": "Đã họp"
+  },
+  {
+   "id": "lqsaj08x",
+   "period": "T9",
+   "title": "Khuyến học, khuyến tài",
+   "date": "2026-09-05",
+   "owner": "Lê Hữu Tuấn",
+   "attendance": 15,
+   "status": "Đã họp"
+  },
+  {
+   "id": "ui6d39zz",
+   "period": "T10",
+   "title": "Phòng cháy, chữa cháy",
+   "date": "2026-10-05",
+   "owner": "Phạm Ngọc Sơn",
+   "attendance": 16,
+   "status": "Đã họp"
+  },
+  {
+   "id": "zzg4zdme",
+   "period": "T11",
+   "title": "Đại đoàn kết toàn dân tộc",
+   "date": "2026-11-05",
+   "owner": "Hoàng Thị Lan",
+   "attendance": 17,
+   "status": "Đã họp"
+  },
+  {
+   "id": "n2khvdga",
+   "period": "T12",
+   "title": "Kiểm điểm, xếp loại cuối năm",
+   "date": "2026-12-31",
+   "owner": "Vũ Mạnh Cường",
+   "attendance": 0,
+   "status": "Sắp họp"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "j8gxbeny",
+   "owner": "Trần Văn Lâm",
+   "area": "Phụ trách chung",
+   "title": "Báo cáo tổng kết năm",
+   "date": "2026-12-31",
+   "progress": 90
+  },
+  {
+   "id": "jqwx4hh5",
+   "owner": "Nguyễn Thị Mai",
+   "area": "Tổ chức, dân vận",
+   "title": "Hồ sơ đảng viên mới",
+   "date": "2026-12-20",
+   "progress": 75
+  },
+  {
+   "id": "344tfjgv",
+   "owner": "Lê Hữu Tuấn",
+   "area": "Kiểm tra, giám sát",
+   "title": "Báo cáo kiểm tra năm",
+   "date": "2026-12-31",
+   "progress": 80
+  },
+  {
+   "id": "q4k7bn7x",
+   "owner": "Phạm Ngọc Sơn",
+   "area": "Tài chính, đảng phí",
+   "title": "Quyết toán thu chi quý IV",
+   "date": "2026-12-20",
+   "progress": 95
+  },
+  {
+   "id": "j8b7tfq7",
+   "owner": "Hoàng Thị Lan",
+   "area": "Tuyên truyền",
+   "title": "Bản tin chi bộ hằng tháng",
+   "date": "2026-12-31",
+   "progress": 100
+  },
+  {
+   "id": "xkwo886v",
+   "owner": "Vũ Mạnh Cường",
+   "area": "Khuyến học",
+   "title": "Trao suất học bổng",
+   "date": "2026-12-20",
+   "progress": 100
+  },
+  {
+   "id": "ompzom75",
+   "owner": "Đặng Thị Nhung",
+   "area": "An ninh trật tự",
+   "title": "Trực Tết khu dân cư",
+   "date": "2026-12-31",
+   "progress": 35
+  },
+  {
+   "id": "wbbr4qmw",
+   "owner": "Bùi Đức Trung",
+   "area": "Công tác phụ nữ",
+   "title": "Thăm hộ khó khăn",
+   "date": "2026-12-20",
+   "progress": 65
+  },
+  {
+   "id": "2wxfogo4",
+   "owner": "Đỗ Thị Thanh",
+   "area": "Người cao tuổi",
+   "title": "Mừng thọ đầu xuân",
+   "date": "2026-12-31",
+   "progress": 60
+  },
+  {
+   "id": "mvn4a4wf",
+   "owner": "Ngô Văn Dũng",
+   "area": "Chuyển đổi số",
+   "title": "Nhập dữ liệu đảng viên",
+   "date": "2026-12-20",
+   "progress": 70
+  }
+ ],
+ "capNhat": "2026-12-30T19:49:52.115874"
+}
