@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bí thư 3 đúng</title>
+<style>
+:root{
+ --do:#8c1118;--do2:#a81b22;--vang:#c9a227;--vang2:#efe3bf;
+ --nen:#faf6f1;--giay:#ffffff;--chu:#2a2320;--xam:#7c706a;--vien:#e8ded3;
+ --xanh:#1b6b46;--cam:#b86a06;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--nen);color:var(--chu);
+ font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ padding-bottom:86px}
+h1,h2,h3,h4{margin:0;font-weight:700}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+a{color:var(--do)}
+
+/* ===== thanh tren ===== */
+header{position:sticky;top:0;z-index:40;background:var(--do);color:#fff;
+ padding:calc(env(safe-area-inset-top) + 9px) 12px 9px;display:flex;align-items:center;gap:10px}
+header .ten{font-weight:800;font-size:15px;line-height:1.2;flex:1;min-width:0}
+header .ten small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+.trangthai{font-size:11.5px;background:rgba(255,255,255,.16);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.nutLuu{background:var(--vang);color:#3a2b00;border:0;border-radius:999px;
+ padding:7px 14px;font-weight:800;font-size:13px}
+
+/* ===== bo cuc ===== */
+.khung{display:flex;gap:18px;max-width:1240px;margin:0 auto;padding:14px 12px}
+aside{display:none}
+main{flex:1;min-width:0}
+
+/* ===== the ===== */
+.the{background:var(--giay);border:1px solid var(--vien);border-radius:14px;padding:14px;margin-bottom:12px}
+.the>h3{font-size:15.5px;margin-bottom:3px}
+.the>h3+p{margin:0 0 10px;color:var(--xam);font-size:12.5px}
+.luoi{display:grid;gap:10px}
+@media(min-width:620px){.luoi.doi{grid-template-columns:1fr 1fr}.luoi.ba{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== o so lieu ===== */
+.oSo{background:var(--giay);border:1px solid var(--vien);border-radius:14px;padding:12px 13px}
+.oSo .n{font-size:11.5px;color:var(--xam);text-transform:uppercase;letter-spacing:.4px}
+.oSo .v{font-size:25px;font-weight:800;color:var(--do);line-height:1.15;margin-top:2px}
+.oSo .g{font-size:12px;color:var(--xam)}
+
+/* ===== bang dieu huong duoi ===== */
+.duoi{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;
+ border-top:1px solid var(--vien);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.duoi button{flex:1;background:none;border:0;padding:8px 2px 9px;color:var(--xam);
+ font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+.duoi button .bi{font-size:17px;line-height:1}
+.duoi button.chon{color:var(--do)}
+
+/* ===== nut ===== */
+.nut{background:var(--do);color:#fff;border:0;border-radius:11px;padding:11px 16px;
+ font-weight:700;font-size:14.5px}
+.nut.phu{background:#fff;color:var(--do);border:1.5px solid var(--do)}
+.nut.xam{background:#fff;color:var(--chu);border:1px solid var(--vien);font-weight:600}
+.nut.nho{padding:7px 12px;font-size:13px;border-radius:9px}
+.hangNut{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== bieu mau ===== */
+label.o{display:block;margin-bottom:10px}
+label.o>span{display:block;font-size:12.5px;font-weight:700;color:#53463f;margin-bottom:4px}
+label.o>span i{font-style:normal;color:var(--do2)}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{
+ width:100%;padding:10px 11px;border:1px solid var(--vien);border-radius:10px;background:#fff}
+textarea{min-height:86px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--vang);outline-offset:0;border-color:var(--vang)}
+.goiy{font-size:11.5px;color:var(--xam);margin-top:3px}
+.nhacnho{background:#fffaf0;border:1px solid var(--vang2);border-radius:10px;padding:9px 11px;
+ font-size:12.5px;color:#6b5412;margin-bottom:10px}
+.banglv{width:100%;border-collapse:collapse}
+.banglv th,.banglv td{border:1px solid var(--vien);padding:5px;font-size:13px;vertical-align:top}
+.banglv th{background:#f6efe7;font-size:11.5px;text-align:left}
+.banglv input{border:0;padding:5px;border-radius:6px}
+.banglv input:focus{outline:2px solid var(--vang)}
+
+/* ===== danh sach ===== */
+.hang{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--vien)}
+.hang:first-child{border-top:0}
+.hang .t{flex:1;min-width:0}
+.hang .t b{display:block;font-size:14px}
+.hang .t small{color:var(--xam);font-size:12px}
+.nhan{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+ background:#f3ece4;color:#6b5b50}
+.nhan.tot{background:#e4f3ea;color:var(--xanh)}
+.nhan.kha{background:#fdf2dc;color:var(--cam)}
+.nhan.kem{background:#fae7e7;color:var(--do)}
+
+/* ===== ket qua kiem tra ===== */
+.diemTo{display:flex;align-items:center;gap:14px;padding:12px 4px}
+.vong{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;flex:none;
+ background:conic-gradient(var(--do) var(--pc,0%),#eee 0)}
+.vong i{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;
+ font-style:normal;font-weight:800;font-size:21px;color:var(--do)}
+.loiList{margin:0;padding:0;list-style:none}
+.loiList li{display:flex;gap:9px;padding:9px 0;border-top:1px solid var(--vien);font-size:13.5px}
+.loiList li:first-child{border-top:0}
+.loiList .ch{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+ font-size:12px;font-weight:800;color:#fff;background:var(--xanh)}
+.loiList li.sai .ch{background:var(--do)}
+.loiList li.nhe .ch{background:var(--cam)}
+.loiList .can{display:block;color:var(--xam);font-size:11.5px;margin-top:2px}
+.loiList button{background:none;border:0;color:var(--do);font-weight:700;font-size:12.5px;padding:0;margin-top:3px}
+
+/* ===== giay in A4 ===== */
+.khungGiay{overflow:auto;background:#ded5ca;border-radius:12px;padding:10px;margin-bottom:12px}
+.giay{width:210mm;min-height:297mm;background:#fff;margin:0 auto;
+ padding:20mm 15mm 20mm 30mm;
+ font-family:"Times New Roman",Times,serif;color:#000;font-size:14pt;line-height:1.5;
+ box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.giay p{margin:0 0 6pt;text-align:justify;text-indent:10mm}
+.giay p.kdong{text-indent:0}
+.gDau{display:flex;gap:10mm;margin-bottom:8pt}
+.gTrai{width:78mm;text-align:center}
+.gPhai{flex:1;text-align:center}
+.gCqTren{font-size:14pt;text-transform:uppercase}
+.gCq{font-size:14pt;font-weight:bold;text-transform:uppercase}
+.gSao{font-size:14pt;margin:1pt 0}
+.gSo{font-size:14pt;text-align:center}
+.gVv{font-size:12pt;font-style:italic;text-align:center;margin-top:2pt}
+.gQh{font-size:15pt;font-weight:bold;text-transform:uppercase;letter-spacing:.2pt}
+.gGach{width:62mm;height:0;border-top:1px solid #000;margin:2pt auto 4pt}
+.gNgay{font-size:14pt;font-style:italic}
+.gTen{text-align:center;margin:14pt 0 4pt}
+.gTen b{font-size:15pt;text-transform:uppercase;display:block}
+.gTen span{font-size:14pt;font-weight:bold;display:block;margin-top:3pt}
+.gTen .gGach2{width:34mm;height:0;border-top:1px solid #000;margin:5pt auto 0}
+.gMuc{font-weight:bold;margin:8pt 0 4pt;text-indent:0}
+.gMuc2{font-weight:bold;font-style:italic;margin:6pt 0 3pt;text-indent:0}
+.gKy{display:flex;margin-top:12pt;gap:6mm}
+.gNn{flex:1;font-size:12pt;line-height:1.35}
+.gNn u{font-size:14pt}
+.gNguoiKy{width:78mm;text-align:center}
+.gNguoiKy .qh{font-size:14pt;font-weight:bold;text-transform:uppercase}
+.gNguoiKy .cv{font-size:14pt;text-transform:uppercase}
+.gNguoiKy .ht{font-size:14pt;font-weight:bold;margin-top:20mm}
+.giay table.bg{width:100%;border-collapse:collapse;font-size:13pt;margin:4pt 0 8pt}
+.giay table.bg th,.giay table.bg td{border:1px solid #000;padding:3pt 4pt;vertical-align:top}
+.giay table.bg th{font-weight:bold;text-align:center}
+.giay .gCan{text-align:center;text-indent:0}
+.giay .gNghieng{font-style:italic}
+
+/* ===== hop thoai ===== */
+.man{position:fixed;inset:0;background:rgba(30,20,16,.55);z-index:60;display:none;
+ align-items:flex-end;justify-content:center}
+.man.hien{display:flex}
+.hopt{background:#fff;width:100%;max-width:620px;max-height:88vh;overflow:auto;
+ border-radius:18px 18px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+.hopt h3{font-size:16px;margin-bottom:10px}
+@media(min-width:700px){.man{align-items:center}.hopt{border-radius:18px}}
+
+/* ===== may tinh ===== */
+@media(min-width:920px){
+ body{padding-bottom:0}
+ .duoi{display:none}
+ aside{display:block;width:232px;flex:none;position:sticky;top:64px;align-self:flex-start}
+ aside .mi{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;
+  padding:10px 12px;font-size:14px;font-weight:600;color:#5b4d46;margin-bottom:2px}
+ aside .mi.chon{background:var(--do);color:#fff}
+ aside .nhom{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--xam);
+  margin:12px 0 5px 12px;font-weight:700}
+}
+
+/* ===== in ===== */
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff;padding:0}
+ header,aside,.duoi,.khongIn{display:none!important}
+ .khung{padding:0;margin:0;display:block;max-width:none}
+ .khungGiay{overflow:visible;background:none;padding:0;margin:0;border-radius:0}
+ .giay{zoom:1!important;width:210mm;min-height:0;box-shadow:none;margin:0;padding:20mm 15mm 20mm 30mm}
+ .giay table.bg{page-break-inside:auto}
+ .giay tr{page-break-inside:avoid}
+ .gKy{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ten" id="tenTren">CHI BỘ THÔN XX<small>Đảng bộ xã xx</small></div>
+  <span class="trangthai" id="ttLuu">Số liệu trong máy</span>
+  <button class="nutLuu" onclick="luuTay()">Lưu</button>
+</header>
+
+<div class="khung">
+  <aside id="menuBen"></aside>
+  <main id="noi"></main>
+</div>
+
+<nav class="duoi" id="duoi"></nav>
+
+<div class="man" id="man" onclick="if(event.target===this)dongHop()">
+  <div class="hopt" id="hopt"></div>
+</div>
+
+<script>
+/* ===== Bí thư 3 đúng - trợ lý soạn thảo và chấm điểm cho bí thư chi bộ ===== */
+var K_LUU="bithu3dung";
+var D={cfg:{},vb:[],cd:[]},trang="tongquan",vbDang=null,cdDang=null,banDo=false;
+
+function $(s,g){return (g||document).querySelector(s)}
+function $$(s,g){return [].slice.call((g||document).querySelectorAll(s))}
+function hai(n){n=parseInt(n,10)||0;return (n<10?"0":"")+n}
+function at(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function xuong(s){return at(s).replace(/\n/g,"<br>")}
+function tien(n){return (Math.round(n)||0).toLocaleString("vi-VN")}
+function homNay(){var d=new Date();return d.getFullYear()+"-"+hai(d.getMonth()+1)+"-"+hai(d.getDate())}
+function ngayVN(s){if(!s)return"";var p=String(s).split("-");if(p.length!==3)return s;
+  return "ngày "+hai(p[2])+" tháng "+hai(p[1])+" năm "+p[0]}
+function gioVN(s){var p=String(s||"").split(":");
+  if(p.length<2)return s||"";
+  var g=parseInt(p[0],10)||0,ph=parseInt(p[1],10)||0;
+  return g+" giờ"+(ph?" "+hai(ph)+" phút":"")}
+function namCua(s){return s?parseInt(String(s).split("-")[0],10):new Date().getFullYear()}
+function thangCua(s){return s?parseInt(String(s).split("-")[1],10):new Date().getMonth()+1}
+function ma(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+/* ===== mặc định: số liệu mẫu, tên thôn xã để xx ===== */
+function macDinh(){
+  return {
+    cfg:{
+      loaihinh:"CB", chibo:"Chi bộ thôn xx", dangbo:"Đảng bộ xã xx",
+      diadanh:"Xã xx", bithu:"Trần Văn Lâm", phobithu:"Lò Thị Inh",
+      thuky:"Nguyễn Văn Thành", nhiemky:"2025 - 2030", sodv:18,
+      noinhan:"- Đảng uỷ xã xx (b/c),\n- Các đảng viên trong chi bộ,\n- Lưu chi bộ."
+    },
+    vb:[],cd:[]
+  };
+}
+function doc(){
+  try{var t=localStorage.getItem(K_LUU);if(t){var o=JSON.parse(t);
+    D.cfg=o.cfg||macDinh().cfg; D.vb=o.vb||[]; D.cd=o.cd||[]; return true}}catch(e){}
+  var m=macDinh(); D.cfg=m.cfg; D.vb=m.vb; D.cd=m.cd; return false;
+}
+function luu(){try{localStorage.setItem(K_LUU,JSON.stringify(D));return true}catch(e){return false}}
+function danhDau(){banDo=true;var t=$("#ttLuu");if(t){t.textContent="Có thay đổi chưa lưu";t.style.background="rgba(255,255,255,.3)"}}
+function daLuu(){banDo=false;var t=$("#ttLuu");if(t){t.textContent="Số liệu trong máy";t.style.background=""}}
+function luuTay(){ if(luu()){daLuu();bao("Đã lưu vào máy")} else bao("Máy không cho lưu, hãy thử lại") }
+function bao(s){
+  var d=document.createElement("div");
+  d.textContent=s;
+  d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2a2320;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;z-index:90;box-shadow:0 4px 14px rgba(0,0,0,.25)";
+  document.body.appendChild(d); setTimeout(function(){d.remove()},2200);
+}
+window.addEventListener("beforeunload",function(e){ if(banDo){e.preventDefault();e.returnValue=""} });
+
+/* ===== hộp thoại ===== */
+function moHop(tieude,noi,nut){
+  $("#hopt").innerHTML='<h3>'+at(tieude)+'</h3>'+noi+
+   '<div class="hangNut" style="margin-top:14px">'+(nut||'<button class="nut xam" onclick="dongHop()">Đóng</button>')+'</div>';
+  $("#man").classList.add("hien");
+}
+function dongHop(){$("#man").classList.remove("hien")}
+
+/* ===== điều hướng ===== */
+var TRANG=[
+ {k:"tongquan",t:"Bàn làm việc",b:"▤"},
+ {k:"soan",t:"Soạn văn bản",b:"✎"},
+ {k:"cham",t:"Chấm điểm",b:"✓"},
+ {k:"so",t:"Sổ văn bản",b:"☰"},
+ {k:"cam",t:"Cẩm nang",b:"✦"},
+ {k:"caidat",t:"Cài đặt",b:"⚙"}
+];
+function doiTrang(k){trang=k;vbDang=null;cdDang=null;window.scrollTo(0,0);ve()}
+function veDuoi(){
+  var d=TRANG.slice(0,4).concat([{k:"them",t:"Thêm",b:"⋯"}]);
+  $("#duoi").innerHTML=d.map(function(x){
+    var c=(x.k===trang||(x.k==="them"&&(trang==="cam"||trang==="caidat")))?" chon":"";
+    return '<button class="'+c.trim()+'" data-trang="'+x.k+'" onclick="'+
+      (x.k==="them"?"hopThem()":"doiTrang('"+x.k+"')")+'"><span class="bi">'+x.b+'</span>'+at(x.t)+'</button>';
+  }).join("");
+  $("#menuBen").innerHTML='<div class="nhom">Công việc của bí thư</div>'+TRANG.map(function(x){
+    return '<button class="mi'+(x.k===trang?" chon":"")+'" onclick="doiTrang(\''+x.k+'\')">'+x.b+"  "+at(x.t)+'</button>';
+  }).join("");
+}
+function hopThem(){
+  moHop("Mục khác",
+    '<div class="hangNut"><button class="nut phu" onclick="dongHop();doiTrang(\'cam\')">Cẩm nang nghiệp vụ</button>'+
+    '<button class="nut phu" onclick="dongHop();doiTrang(\'caidat\')">Cài đặt chi bộ</button></div>');
+}
+function veTren(){
+  $("#tenTren").innerHTML=at((D.cfg.chibo||"Chi bộ").toUpperCase())+"<small>"+at(D.cfg.dangbo||"")+"</small>";
+}
+function ve(){
+  veTren();veDuoi();
+  var n=$("#noi");
+  if(trang==="tongquan")n.innerHTML=veTongQuan();
+  else if(trang==="soan")n.innerHTML=veSoan();
+  else if(trang==="cham")n.innerHTML=veCham();
+  else if(trang==="so")n.innerHTML=veSo();
+  else if(trang==="cam")n.innerHTML=veCam();
+  else n.innerHTML=veCaiDat();
+  vuaManHinh();
+}
+function vuaManHinh(){
+  $$(".giay").forEach(function(g){
+    var r=(g.parentNode.clientWidth-20)/794;
+    g.style.zoom=r<1?r:1;
+  });
+}
+window.addEventListener("resize",vuaManHinh);
+/* ===== MẪU VĂN BẢN =====
+   Thể thức theo Quy định 399-QĐ/TW ngày 09/01/2026 của Ban Bí thư
+   và Hướng dẫn 05-HD/VPTW ngày 27/5/2026 của Văn phòng Trung ương Đảng.
+   Nội dung sinh hoạt theo Hướng dẫn 42-HD/BTCTW ngày 28/10/2025 của Ban Tổ chức Trung ương. */
+
+function dem(s){return String(s||"").trim().length}
+function coSo(s){return /\d/.test(String(s||""))}
+function dongs(s){return String(s||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+
+var MAU={
+
+/* ---------- 1. NGHỊ QUYẾT SINH HOẠT CHI BỘ THƯỜNG KỲ ---------- */
+nq:{
+ ten:"NGHỊ QUYẾT", kh:"NQ", nhan:"Nghị quyết sinh hoạt chi bộ thường kỳ",
+ mota:"Ban hành sau kỳ sinh hoạt hằng tháng, là văn bản bí thư dùng nhiều nhất",
+ truong:[
+  {k:"thang",nhan:"Sinh hoạt tháng",kieu:"so",mac:function(){return new Date().getMonth()+1}},
+  {k:"ngaysh",nhan:"Ngày sinh hoạt",kieu:"ngay",mac:homNay},
+  {k:"ngay",nhan:"Ngày ban hành nghị quyết",kieu:"ngay",mac:homNay,
+   goiy:"Hướng dẫn 42 yêu cầu ban hành trong 2 ngày sau sinh hoạt"},
+  {k:"phut",nhan:"Thời lượng sinh hoạt (phút)",kieu:"so",mac:function(){return 95},
+   goiy:"Tối thiểu 90 phút; ghép sinh hoạt chuyên đề thì tối thiểu 120 phút"},
+  {k:"ghep",nhan:"Có ghép sinh hoạt chuyên đề trong buổi này không",kieu:"chon",chon:["Không","Có"]},
+  {k:"sodv",nhan:"Tổng số đảng viên",kieu:"so",mac:function(){return D.cfg.sodv||0}},
+  {k:"comat",nhan:"Có mặt",kieu:"so",mac:function(){return (D.cfg.sodv||0)-1}},
+  {k:"vangcl",nhan:"Vắng có lý do",kieu:"so",mac:function(){return 1}},
+  {k:"vangkl",nhan:"Vắng không lý do",kieu:"so",mac:function(){return 0}},
+  {k:"chutri",nhan:"Chủ trì",kieu:"chu",mac:function(){return D.cfg.bithu||""}},
+  {k:"thuky",nhan:"Thư ký",kieu:"chu",mac:function(){return D.cfg.thuky||""}},
+  {k:"thoisu",nhan:"Thông tin thời sự, chủ trương mới đã phổ biến",kieu:"dai",
+   goiy:"Nêu rõ tên văn bản, sự kiện đã quán triệt trong buổi sinh hoạt",
+   mac:function(){return "Chi bộ đã thông tin tình hình thời sự trong nước, quốc tế nổi bật trong tháng; phổ biến, quán triệt các văn bản mới của cấp trên và tình hình kinh tế - xã hội, an ninh trật tự ở địa phương."}},
+  {k:"tutuong",nhan:"Tình hình tư tưởng đảng viên, quần chúng",kieu:"dai",
+   mac:function(){return "Đảng viên trong chi bộ có lập trường tư tưởng vững vàng, yên tâm công tác, chấp hành tốt chủ trương của Đảng, chính sách, pháp luật của Nhà nước. Quần chúng nhân dân tin tưởng vào sự lãnh đạo của chi bộ."}},
+  {k:"hoctap",nhan:"Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh",kieu:"dai",
+   goiy:"Nội dung bắt buộc hằng tháng theo Hướng dẫn 42",
+   mac:function(){return "Chi bộ tiếp tục thực hiện Kết luận số 01-KL/TW của Bộ Chính trị gắn với chuyên đề năm; trong tháng có 02 đảng viên nêu gương trong vận động nhân dân hiến đất làm đường."}},
+  {k:"uudiem",nhan:"Kết quả thực hiện nhiệm vụ trong tháng (ưu điểm, có số liệu)",kieu:"dai",
+   goiy:"Phải có số liệu cụ thể, tránh đánh giá chung chung",
+   mac:function(){return "Chi bộ lãnh đạo hoàn thành 5/6 nhiệm vụ đề ra trong tháng. Vận động nhân dân đóng góp 32 ngày công tu sửa đường nội thôn. Tỷ lệ trẻ trong độ tuổi ra lớp đạt 100%. An ninh trật tự trên địa bàn ổn định, không có vụ việc phức tạp."}},
+  {k:"xdd",nhan:"Công tác xây dựng Đảng trong tháng",kieu:"dai",
+   goiy:"Sinh hoạt, quản lý đảng viên, kiểm tra giám sát, phát triển đảng viên",
+   mac:function(){return "Chi bộ duy trì nền nếp sinh hoạt đúng quy định; phân công nhiệm vụ cho 18 đảng viên; giám sát thường xuyên 02 đảng viên theo kế hoạch; tiếp tục bồi dưỡng 01 quần chúng ưu tú để xem xét kết nạp."}},
+  {k:"dangphi",nhan:"Thu nộp đảng phí trong tháng",kieu:"chu",
+   goiy:"Theo Quy định 01-QĐ/TW ngày 03/02/2026 về chế độ đảng phí",
+   mac:function(){return "Thu đủ 18/18 đảng viên, tổng số 972.000 đồng, đã nộp cấp trên theo quy định"}},
+  {k:"hanche",nhan:"Hạn chế, khuyết điểm",kieu:"dai",
+   mac:function(){return "Một số đảng viên phát biểu còn ít, chất lượng ý kiến chưa sâu. Việc nắm tình hình nhân dân ở khu dân cư có lúc chưa kịp thời."}},
+  {k:"nguyennhan",nhan:"Nguyên nhân của hạn chế",kieu:"dai",
+   goiy:"Hướng dẫn 42 yêu cầu chỉ rõ nguyên nhân, không nêu chung chung",
+   mac:function(){return "Một số đảng viên cao tuổi, sức khoẻ hạn chế; chi uỷ chưa gợi mở được nội dung thảo luận sát với công việc của từng đảng viên."}},
+  {k:"nhiemvu",nhan:"Nhiệm vụ tháng tới",kieu:"bang",
+   cot:["Nhiệm vụ","Người phụ trách","Thời hạn"],
+   mac:function(){return [
+    ["Lãnh đạo hoàn thành kế hoạch sản xuất vụ đông xuân","Đ/c Lò Thị Inh","Trong tháng"],
+    ["Rà soát, giúp đỡ 01 quần chúng ưu tú","Đ/c Nguyễn Văn Thành","Trước ngày 20"],
+    ["Thu nộp đảng phí đầy đủ, đúng hạn","Đ/c Quàng Văn Pháng","Trước ngày 25"],
+    ["Chuẩn bị nội dung sinh hoạt chuyên đề quý","Đ/c Trần Văn Lâm","Trong tháng"]]}},
+  {k:"dongy",nhan:"Số đảng viên biểu quyết tán thành",kieu:"so",mac:function(){return (D.cfg.sodv||18)-1}}
+ ],
+ trichyeu:function(v){return "lãnh đạo thực hiện nhiệm vụ tháng "+hai(v.thang)+" năm "+namCua(v.ngay)},
+ than:function(v){
+  var than=[],t=hai(v.thang),sau=hai((parseInt(v.thang,10)||1)%12+1);
+  than.push({t:"doan",x:"Ngày "+hai((v.ngaysh||"").split("-")[2])+" tháng "+hai((v.ngaysh||"").split("-")[1])+
+   " năm "+namCua(v.ngaysh)+", "+(D.cfg.chibo||"chi bộ")+" tổ chức sinh hoạt thường kỳ tháng "+t+
+   ". Tổng số đảng viên "+(v.sodv||0)+" đồng chí, có mặt "+(v.comat||0)+" đồng chí, vắng "+
+   ((+v.vangcl||0)+(+v.vangkl||0))+" đồng chí (có lý do "+(+v.vangcl||0)+", không lý do "+(+v.vangkl||0)+
+   "). Đồng chí "+(v.chutri||"")+" chủ trì, đồng chí "+(v.thuky||"")+" làm thư ký. Thời gian sinh hoạt "+
+   (v.phut||0)+" phút."});
+  than.push({t:"doan",x:"Sau khi nghe chi uỷ báo cáo và các đồng chí đảng viên thảo luận, Chi bộ thống nhất ban hành nghị quyết như sau:"});
+  than.push({t:"muc",x:"I- ĐÁNH GIÁ KẾT QUẢ LÃNH ĐẠO THỰC HIỆN NHIỆM VỤ THÁNG "+t});
+  than.push({t:"muc2",x:"1- Công tác chính trị, tư tưởng"});
+  than.push({t:"doan",x:v.thoisu});
+  than.push({t:"doan",x:v.tutuong});
+  than.push({t:"doan",x:v.hoctap});
+  than.push({t:"muc2",x:"2- Kết quả thực hiện nhiệm vụ chính trị"});
+  than.push({t:"doan",x:v.uudiem});
+  than.push({t:"muc2",x:"3- Công tác xây dựng Đảng"});
+  than.push({t:"doan",x:v.xdd});
+  than.push({t:"doan",x:"Về đảng phí: "+(v.dangphi||"")+"."});
+  than.push({t:"muc2",x:"4- Hạn chế, khuyết điểm và nguyên nhân"});
+  than.push({t:"doan",x:v.hanche});
+  than.push({t:"doan",x:"Nguyên nhân: "+(v.nguyennhan||"")});
+  than.push({t:"muc",x:"II- NHIỆM VỤ THÁNG "+sau});
+  than.push({t:"bang",dau:["TT","Nhiệm vụ","Người phụ trách","Thời hạn"],
+   hang:(v.nhiemvu||[]).filter(function(h){return dem(h[0])}).map(function(h,i){return [hai(i+1),h[0],h[1],h[2]]}),
+   rong:["8%","46%","26%","20%"]});
+  than.push({t:"muc",x:"III- TỔ CHỨC THỰC HIỆN"});
+  than.push({t:"doan",x:"Chi uỷ chi bộ phân công các đồng chí đảng viên thực hiện nghị quyết; theo dõi, đôn đốc và báo cáo kết quả tại kỳ sinh hoạt tháng "+sau+"."});
+  than.push({t:"doan",x:"Nghị quyết này được Chi bộ biểu quyết thông qua tại kỳ sinh hoạt, có "+(v.dongy||0)+"/"+(v.comat||0)+" đồng chí có mặt tán thành, đạt "+
+   ((+v.comat)?Math.round((+v.dongy||0)/(+v.comat)*100):0)+"%."});
+  return than;
+ },
+ kiem:[
+  {ma:"tutuong",ten:"Có thông tin thời sự, chủ trương mới",d:8,nang:true,truong:"thoisu",can:"Hướng dẫn 42-HD/BTCTW, mục 3.1 - công tác chính trị, tư tưởng",
+   xet:function(v){return dem(v.thoisu)>=40},loi:"Chưa có phần thông tin thời sự, chủ trương mới",
+   goi:"Sinh hoạt thường kỳ bắt buộc có nội dung chính trị, tư tưởng"},
+  {ma:"hoctap",ten:"Có nội dung học tập và làm theo Bác",d:6,nang:true,truong:"hoctap",can:"Hướng dẫn 42-HD/BTCTW, Kết luận 01-KL/TW",
+   xet:function(v){return dem(v.hoctap)>=30},loi:"Thiếu nội dung học tập và làm theo Bác",
+   goi:"Đây là nội dung sinh hoạt bắt buộc hằng tháng"},
+  {ma:"ketqua",ten:"Kết quả thực hiện nhiệm vụ có số liệu cụ thể",d:10,nang:true,truong:"uudiem",can:"Hướng dẫn 42-HD/BTCTW - đánh giá phải cụ thể, có số liệu",
+   xet:function(v){return dem(v.uudiem)>=60&&coSo(v.uudiem)},loi:"Phần kết quả chưa có số liệu cụ thể",
+   goi:"Thêm con số: bao nhiêu việc, bao nhiêu hộ, đạt bao nhiêu phần trăm"},
+  {ma:"hanche",ten:"Có hạn chế, khuyết điểm và nguyên nhân",d:10,nang:true,truong:"hanche",can:"Hướng dẫn 42-HD/BTCTW - chỉ rõ hạn chế và nguyên nhân",
+   xet:function(v){return dem(v.hanche)>=30&&dem(v.nguyennhan)>=25},
+   loi:"Chưa nêu đủ hạn chế, khuyết điểm và nguyên nhân",goi:"Nghị quyết chỉ nêu ưu điểm là lỗi hay gặp nhất khi cấp trên dự sinh hoạt"},
+  {ma:"nhiemvu",ten:"Nhiệm vụ tháng tới rõ người, rõ việc, rõ thời hạn",d:12,nang:true,truong:"nhiemvu",can:"Hướng dẫn 42-HD/BTCTW - phân công nhiệm vụ kèm thời hạn",
+   xet:function(v){var h=(v.nhiemvu||[]).filter(function(x){return dem(x[0])&&dem(x[1])&&dem(x[2])});
+    return h.length>=3},loi:"Nhiệm vụ tháng tới chưa đủ 3 việc có người phụ trách và thời hạn",
+   goi:"Mỗi việc phải rõ ai làm, xong khi nào"},
+  {ma:"dangphi",ten:"Có số liệu thu nộp đảng phí",d:4,nang:false,truong:"dangphi",can:"Quy định 01-QĐ/TW ngày 03/02/2026 về chế độ đảng phí",
+   xet:function(v){return coSo(v.dangphi)},loi:"Chưa nêu số liệu thu nộp đảng phí",goi:"Ghi rõ thu bao nhiêu đồng chí, bao nhiêu tiền"},
+  {ma:"dudu",ten:"Tỷ lệ đảng viên dự sinh hoạt từ 90% trở lên",d:5,nang:false,truong:"comat",can:"Hướng dẫn 42-HD/BTCTW - tỷ lệ đảng viên dự sinh hoạt",
+   xet:function(v){return (+v.sodv)>0&&(+v.comat)/(+v.sodv)>=0.9},
+   loi:"Tỷ lệ đảng viên dự sinh hoạt dưới 90%",goi:"Tỷ lệ dự từ 90% trở lên mới được điểm tối đa"},
+  {ma:"phut",ten:"Thời lượng sinh hoạt đạt mức tối thiểu",d:5,nang:false,truong:"phut",can:"Hướng dẫn 42-HD/BTCTW - thời lượng sinh hoạt",
+   xet:function(v){return (+v.phut||0)>=(v.ghep==="Có"?120:90)},
+   loi:"Thời lượng sinh hoạt chưa đạt mức tối thiểu",goi:"Tối thiểu 90 phút, ghép chuyên đề thì 120 phút"}
+ ]
+},
+
+/* ---------- 2. BIÊN BẢN SINH HOẠT CHI BỘ ---------- */
+bb:{
+ ten:"BIÊN BẢN", kh:"BB", khongSo:true, nhan:"Biên bản sinh hoạt chi bộ",
+ mota:"Ghi lại diễn biến buổi sinh hoạt, lưu cùng nghị quyết",
+ truong:[
+  {k:"loaish",nhan:"Loại sinh hoạt",kieu:"chon",chon:["Thường kỳ","Chuyên đề"]},
+  {k:"thang",nhan:"Tháng",kieu:"so",mac:function(){return new Date().getMonth()+1}},
+  {k:"ngay",nhan:"Ngày sinh hoạt",kieu:"ngay",mac:homNay},
+  {k:"giobd",nhan:"Bắt đầu lúc",kieu:"gio",mac:function(){return "19:30"}},
+  {k:"giokt",nhan:"Kết thúc lúc",kieu:"gio",mac:function(){return "21:10"}},
+  {k:"diadiem",nhan:"Địa điểm",kieu:"chu",mac:function(){return "Nhà văn hoá thôn xx"}},
+  {k:"sodv",nhan:"Tổng số đảng viên",kieu:"so",mac:function(){return D.cfg.sodv||0}},
+  {k:"comat",nhan:"Có mặt",kieu:"so",mac:function(){return (D.cfg.sodv||0)-1}},
+  {k:"vang",nhan:"Vắng (ghi rõ lý do)",kieu:"chu",mac:function(){return "01 đồng chí, có lý do (đi chữa bệnh)"}},
+  {k:"chutri",nhan:"Chủ trì",kieu:"chu",mac:function(){return D.cfg.bithu||""}},
+  {k:"thuky",nhan:"Thư ký",kieu:"chu",mac:function(){return D.cfg.thuky||""}},
+  {k:"chuongtrinh",nhan:"Chương trình buổi sinh hoạt",kieu:"dai",
+   mac:function(){return "Một là, thông tin thời sự và quán triệt văn bản mới. Hai là, đánh giá kết quả lãnh đạo thực hiện nhiệm vụ trong tháng. Ba là, thảo luận và xác định nhiệm vụ tháng tới. Bốn là, thông qua nghị quyết và đánh giá chất lượng buổi sinh hoạt."}},
+  {k:"baocao",nhan:"Nội dung chi uỷ báo cáo",kieu:"dai",
+   mac:function(){return "Đồng chí chủ trì báo cáo kết quả lãnh đạo thực hiện nhiệm vụ trong tháng, kết quả thực hiện nghị quyết kỳ trước, tình hình tư tưởng đảng viên, việc thu nộp đảng phí và dự kiến nhiệm vụ tháng tới."}},
+  {k:"ykien",nhan:"Ý kiến thảo luận của đảng viên",kieu:"bang",cot:["Đồng chí","Nội dung phát biểu"],
+   mac:function(){return [
+    ["Lò Thị Inh","Đề nghị chi bộ phân công cụ thể đảng viên phụ trách từng nhóm hộ để nắm tình hình nhân dân kịp thời hơn."],
+    ["Nguyễn Văn Thành","Nhất trí với báo cáo; đề nghị bổ sung nhiệm vụ vận động nhân dân vệ sinh đường làng trước Tết."],
+    ["Quàng Văn Pháng","Đề nghị nhắc các đồng chí nộp đảng phí trước ngày 25 hằng tháng."]]}},
+  {k:"ketluan",nhan:"Kết luận của chủ trì",kieu:"dai",
+   mac:function(){return "Chủ trì tiếp thu các ý kiến, kết luận bổ sung nhiệm vụ phân công đảng viên phụ trách nhóm hộ và giao chi uỷ hoàn thiện nghị quyết trong 02 ngày."}},
+  {k:"dongy",nhan:"Số đồng chí tán thành nghị quyết",kieu:"so",mac:function(){return (D.cfg.sodv||18)-1}},
+  {k:"diem",nhan:"Chi bộ tự chấm chất lượng buổi sinh hoạt (điểm)",kieu:"so",mac:function(){return 92},
+   goiy:"Theo khung 100 điểm của Hướng dẫn 42; có thể lấy kết quả ở mục Chấm điểm"}
+ ],
+ trichyeu:function(v){return "sinh hoạt chi bộ "+String(v.loaish||"thường kỳ").toLowerCase()+" tháng "+hai(v.thang)+" năm "+namCua(v.ngay)},
+ than:function(v){
+  var b=[],xl=xepLoai(+v.diem||0);
+  b.push({t:"doanK",x:"Hôm nay, hồi "+gioVN(v.giobd)+" "+ngayVN(v.ngay)+", tại "+(v.diadiem||"")+", "+
+   (D.cfg.chibo||"chi bộ")+" tổ chức sinh hoạt "+String(v.loaish||"").toLowerCase()+" tháng "+hai(v.thang)+"."});
+  b.push({t:"doanK",x:"Tổng số đảng viên: "+(v.sodv||0)+" đồng chí. Có mặt: "+(v.comat||0)+" đồng chí. Vắng: "+(v.vang||"không")+"."});
+  b.push({t:"doanK",x:"Chủ trì: đồng chí "+(v.chutri||"")+". Thư ký: đồng chí "+(v.thuky||"")+"."});
+  b.push({t:"muc",x:"I- CHƯƠNG TRÌNH SINH HOẠT"});
+  b.push({t:"doan",x:v.chuongtrinh});
+  b.push({t:"muc",x:"II- DIỄN BIẾN BUỔI SINH HOẠT"});
+  b.push({t:"muc2",x:"1- Chi uỷ báo cáo"});
+  b.push({t:"doan",x:v.baocao});
+  b.push({t:"muc2",x:"2- Ý kiến thảo luận"});
+  (v.ykien||[]).filter(function(h){return dem(h[0])||dem(h[1])}).forEach(function(h){
+   b.push({t:"doan",x:"Đồng chí "+h[0]+": "+h[1]});
+  });
+  b.push({t:"muc2",x:"3- Kết luận của chủ trì"});
+  b.push({t:"doan",x:v.ketluan});
+  b.push({t:"muc",x:"III- BIỂU QUYẾT VÀ ĐÁNH GIÁ CHẤT LƯỢNG"});
+  b.push({t:"doan",x:"Chi bộ biểu quyết thông qua nghị quyết: "+(v.dongy||0)+"/"+(v.comat||0)+" đồng chí có mặt tán thành, đạt "+
+   ((+v.comat)?Math.round((+v.dongy||0)/(+v.comat)*100):0)+"%."});
+  b.push({t:"doan",x:"Chi bộ tự đánh giá chất lượng buổi sinh hoạt đạt "+(v.diem||0)+" điểm, xếp loại "+xl.toLowerCase()+"."});
+  b.push({t:"doanK",x:"Buổi sinh hoạt kết thúc hồi "+gioVN(v.giokt)+" cùng ngày. Biên bản đã được đọc lại trước chi bộ, các đồng chí dự nhất trí thông qua."});
+  return b;
+ },
+ kyDoi:true,
+ kiem:[
+  {ma:"ykien",ten:"Ghi đủ ý kiến thảo luận của đảng viên",d:14,nang:true,truong:"ykien",can:"Hướng dẫn 42-HD/BTCTW - đảng viên thảo luận, tự phê bình và phê bình",
+   xet:function(v){return (v.ykien||[]).filter(function(h){return dem(h[1])>=20}).length>=3},
+   loi:"Chưa ghi đủ 3 ý kiến thảo luận có nội dung",goi:"Biên bản không có ý kiến thảo luận sẽ bị trừ điểm nặng khi cấp trên dự"},
+  {ma:"ketluan",ten:"Có kết luận của chủ trì",d:12,nang:true,truong:"ketluan",can:"Hướng dẫn 42-HD/BTCTW - kết luận buổi sinh hoạt",
+   xet:function(v){return dem(v.ketluan)>=40},loi:"Thiếu phần kết luận của chủ trì",goi:"Kết luận phải nêu rõ việc tiếp thu và giao nhiệm vụ"},
+  {ma:"chuongtrinh",ten:"Có chương trình buổi sinh hoạt",d:8,nang:false,truong:"chuongtrinh",can:"Hướng dẫn 42-HD/BTCTW - các bước sinh hoạt",
+   xet:function(v){return dem(v.chuongtrinh)>=50},loi:"Chương trình buổi sinh hoạt ghi còn sơ sài",goi:""},
+  {ma:"baocao",ten:"Có nội dung chi uỷ báo cáo",d:8,nang:false,truong:"baocao",can:"Hướng dẫn 42-HD/BTCTW",
+   xet:function(v){return dem(v.baocao)>=50},loi:"Chưa ghi nội dung chi uỷ báo cáo",goi:""},
+  {ma:"gio",ten:"Giờ ghi trong biên bản cho thấy đủ 90 phút",d:8,nang:true,truong:"giokt",can:"Hướng dẫn 42-HD/BTCTW - thời lượng tối thiểu 90 phút",
+   xet:function(v){var a=phutCua(v.giobd),b=phutCua(v.giokt);return b>a&&(b-a)>=90},
+   loi:"Giờ ghi trong biên bản cho thấy buổi sinh hoạt chưa đủ 90 phút",goi:"Đối chiếu lại giờ bắt đầu và giờ kết thúc"},
+  {ma:"vang",ten:"Ghi rõ số vắng và lý do",d:5,nang:false,truong:"vang",can:"Hướng dẫn 42-HD/BTCTW - tỷ lệ đảng viên dự sinh hoạt",
+   xet:function(v){return dem(v.vang)>0},loi:"Chưa ghi rõ số vắng và lý do",goi:"Vắng phải ghi rõ có lý do hay không"},
+  {ma:"diem",ten:"Đã tự chấm chất lượng buổi sinh hoạt",d:5,nang:false,truong:"diem",can:"Hướng dẫn 42-HD/BTCTW - tự đánh giá chất lượng buổi sinh hoạt",
+   xet:function(v){return (+v.diem||0)>0},loi:"Chưa tự chấm điểm chất lượng buổi sinh hoạt",goi:"Chi bộ phải tự đánh giá ngay trong buổi"}
+ ]
+}
+
+};
+function phutCua(s){var p=String(s||"").split(":");return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0)}
+function xepLoai(d){return d>=90?"Tốt":d>=70?"Khá":d>=50?"Trung bình":"Kém"}
+/* ---------- 3. BÁO CÁO ---------- */
+MAU.bc={
+ ten:"BÁO CÁO", kh:"BC", nhan:"Báo cáo công tác",
+ mota:"Báo cáo tháng, quý, năm gửi đảng uỷ cấp trên",
+ truong:[
+  {k:"ky",nhan:"Kỳ báo cáo",kieu:"chon",chon:["tháng","quý","6 tháng","năm"]},
+  {k:"soky",nhan:"Số kỳ (tháng 01, quý I...)",kieu:"chu",mac:function(){return hai(new Date().getMonth()+1)}},
+  {k:"ngay",nhan:"Ngày ban hành",kieu:"ngay",mac:homNay},
+  {k:"kinhgui",nhan:"Kính gửi",kieu:"chu",mac:function(){return "Đảng uỷ xã xx"}},
+  {k:"dacdiem",nhan:"Đặc điểm tình hình",kieu:"dai",
+   mac:function(){return "Chi bộ có 18 đảng viên, sinh hoạt tại thôn xx. Trong kỳ, tình hình kinh tế - xã hội, an ninh trật tự trên địa bàn cơ bản ổn định."}},
+  {k:"ketqua",nhan:"Kết quả lãnh đạo thực hiện nhiệm vụ (có số liệu)",kieu:"dai",
+   mac:function(){return "Chi bộ lãnh đạo hoàn thành 5/6 nhiệm vụ đề ra. Duy trì sinh hoạt đúng kỳ, tỷ lệ đảng viên dự bình quân đạt 94%. Thu nộp đảng phí đạt 100%. Giám sát thường xuyên 02 đảng viên. Bồi dưỡng 01 quần chúng ưu tú."}},
+  {k:"hanche",nhan:"Hạn chế, khuyết điểm và nguyên nhân",kieu:"dai",
+   mac:function(){return "Chất lượng thảo luận trong sinh hoạt có kỳ chưa sâu. Nguyên nhân là chi uỷ chưa gợi mở nội dung sát với nhiệm vụ của từng đảng viên."}},
+  {k:"phuonghuong",nhan:"Nhiệm vụ kỳ tới",kieu:"dai",
+   mac:function(){return "Tiếp tục nâng cao chất lượng sinh hoạt chi bộ theo Hướng dẫn 42-HD/BTCTW; phân công nhiệm vụ cụ thể cho từng đảng viên; hoàn thành thu nộp đảng phí đúng hạn; chuẩn bị nội dung sinh hoạt chuyên đề quý."}},
+  {k:"kiennghi",nhan:"Đề xuất, kiến nghị",kieu:"dai",
+   mac:function(){return "Đề nghị Đảng uỷ xã tiếp tục mở lớp bồi dưỡng nghiệp vụ công tác đảng cho chi uỷ viên."}}
+ ],
+ trichyeu:function(v){return "kết quả công tác "+(v.ky||"tháng")+" "+(v.soky||"")+" năm "+namCua(v.ngay)+" và nhiệm vụ "+(v.ky||"tháng")+" tới"},
+ than:function(v){
+  var b=[];
+  if(dem(v.kinhgui))b.push({t:"kg",x:"Kính gửi: "+v.kinhgui});
+  b.push({t:"muc",x:"I- ĐẶC ĐIỂM TÌNH HÌNH"});
+  b.push({t:"doan",x:v.dacdiem});
+  b.push({t:"muc",x:"II- KẾT QUẢ LÃNH ĐẠO THỰC HIỆN NHIỆM VỤ"});
+  b.push({t:"doan",x:v.ketqua});
+  b.push({t:"muc",x:"III- HẠN CHẾ, KHUYẾT ĐIỂM VÀ NGUYÊN NHÂN"});
+  b.push({t:"doan",x:v.hanche});
+  b.push({t:"muc",x:"IV- NHIỆM VỤ "+String(v.ky||"tháng").toUpperCase()+" TỚI"});
+  b.push({t:"doan",x:v.phuonghuong});
+  b.push({t:"muc",x:"V- ĐỀ XUẤT, KIẾN NGHỊ"});
+  b.push({t:"doan",x:v.kiennghi});
+  b.push({t:"doanK",x:"Chi bộ báo cáo để Đảng uỷ theo dõi, chỉ đạo./."});
+  return b;
+ },
+ kiem:[
+  {ma:"kq",ten:"Kết quả lãnh đạo có số liệu cụ thể",d:18,nang:true,truong:"ketqua",can:"Hướng dẫn 42-HD/BTCTW - đánh giá dựa trên dữ liệu cụ thể",
+   xet:function(v){return dem(v.ketqua)>=80&&coSo(v.ketqua)},loi:"Phần kết quả chưa đủ dài hoặc chưa có số liệu",goi:"Báo cáo không có số liệu sẽ bị trả lại"},
+  {ma:"hc",ten:"Có hạn chế kèm nguyên nhân",d:16,nang:true,truong:"hanche",can:"Hướng dẫn 42-HD/BTCTW - chỉ rõ hạn chế và nguyên nhân",
+   xet:function(v){return dem(v.hanche)>=40&&/nguyên nhân|do /i.test(v.hanche||"")},
+   loi:"Chưa nêu hạn chế kèm nguyên nhân",goi:"Viết rõ câu bắt đầu bằng Nguyên nhân là..."},
+  {ma:"ph",ten:"Nhiệm vụ kỳ tới đầy đủ",d:14,nang:true,truong:"phuonghuong",can:"Thể thức nội dung báo cáo của Đảng",
+   xet:function(v){return dem(v.phuonghuong)>=50},loi:"Nhiệm vụ kỳ tới còn sơ sài",goi:""},
+  {ma:"kg",ten:"Có nơi kính gửi",d:6,nang:false,truong:"kinhgui",can:"Hướng dẫn 05-HD/VPTW - báo cáo gửi cấp trên ghi Kính gửi",
+   xet:function(v){return dem(v.kinhgui)>0},loi:"Chưa ghi nơi kính gửi",goi:""},
+  {ma:"dd",ten:"Có phần đặc điểm tình hình",d:6,nang:false,truong:"dacdiem",can:"",xet:function(v){return dem(v.dacdiem)>=30},
+   loi:"Thiếu phần đặc điểm tình hình",goi:""}
+ ]
+};
+
+/* ---------- 4. KẾ HOẠCH ---------- */
+MAU.kh={
+ ten:"KẾ HOẠCH", kh:"KH", nhan:"Kế hoạch công tác",
+ mota:"Kế hoạch thực hiện một nhiệm vụ, một chuyên đề",
+ truong:[
+  {k:"ngay",nhan:"Ngày ban hành",kieu:"ngay",mac:homNay},
+  {k:"ten",nhan:"Kế hoạch về việc",kieu:"chu",mac:function(){return "tổ chức sinh hoạt chuyên đề quý I năm "+(new Date().getFullYear())}},
+  {k:"cancu",nhan:"Căn cứ ban hành (mỗi dòng một căn cứ)",kieu:"dong",
+   mac:function(){return "Căn cứ Điều lệ Đảng Cộng sản Việt Nam;\nCăn cứ Hướng dẫn số 42-HD/BTCTW, ngày 28/10/2025 của Ban Tổ chức Trung ương về sinh hoạt chi bộ;\nThực hiện chương trình công tác năm của chi bộ,"}},
+  {k:"mucdich",nhan:"Mục đích, yêu cầu",kieu:"dai",
+   mac:function(){return "Nâng cao chất lượng sinh hoạt chuyên đề, phát huy trách nhiệm của đảng viên trong thảo luận. Yêu cầu tổ chức nghiêm túc, đúng thời gian, có sản phẩm cụ thể sau sinh hoạt."}},
+  {k:"noidung",nhan:"Nội dung và phân công",kieu:"bang",cot:["Nội dung công việc","Người phụ trách","Thời gian"],
+   mac:function(){return [
+    ["Xây dựng đề cương chuyên đề","Đ/c Trần Văn Lâm","Trước ngày 10"],
+    ["Chuẩn bị tài liệu gửi đảng viên","Đ/c Nguyễn Văn Thành","Trước ngày 15"],
+    ["Tổ chức sinh hoạt chuyên đề","Chi uỷ","Ngày 20"],
+    ["Hoàn thiện kết luận sau sinh hoạt","Đ/c Lò Thị Inh","Trong 02 ngày"]]}},
+  {k:"tochuc",nhan:"Tổ chức thực hiện",kieu:"dai",
+   mac:function(){return "Chi uỷ theo dõi, đôn đốc việc thực hiện kế hoạch; các đồng chí được phân công báo cáo kết quả tại kỳ sinh hoạt gần nhất."}}
+ ],
+ trichyeu:function(v){return v.ten||""},
+ than:function(v){
+  var b=[];
+  dongs(v.cancu).forEach(function(c){b.push({t:"doan",x:c,ngh:true})});
+  b.push({t:"doanK",x:(D.cfg.chibo||"Chi bộ")+" xây dựng kế hoạch thực hiện như sau:"});
+  b.push({t:"muc",x:"I- MỤC ĐÍCH, YÊU CẦU"});
+  b.push({t:"doan",x:v.mucdich});
+  b.push({t:"muc",x:"II- NỘI DUNG VÀ PHÂN CÔNG THỰC HIỆN"});
+  b.push({t:"bang",dau:["TT","Nội dung công việc","Người phụ trách","Thời gian"],
+   hang:(v.noidung||[]).filter(function(h){return dem(h[0])}).map(function(h,i){return [hai(i+1),h[0],h[1],h[2]]}),
+   rong:["8%","46%","26%","20%"]});
+  b.push({t:"muc",x:"III- TỔ CHỨC THỰC HIỆN"});
+  b.push({t:"doan",x:v.tochuc});
+  return b;
+ },
+ kiem:[
+  {ma:"cc",ten:"Có đủ căn cứ ban hành",d:12,nang:true,truong:"cancu",can:"Thể thức văn bản của Đảng - kế hoạch phải có căn cứ",
+   xet:function(v){return dongs(v.cancu).length>=2},loi:"Chưa đủ 2 căn cứ ban hành",goi:"Căn cứ Điều lệ Đảng và văn bản chỉ đạo của cấp trên"},
+  {ma:"md",ten:"Mục đích, yêu cầu đầy đủ",d:14,nang:true,truong:"mucdich",xet:function(v){return dem(v.mucdich)>=50},
+   can:"",loi:"Mục đích, yêu cầu còn sơ sài",goi:"Nêu rõ làm để được gì và yêu cầu khi làm"},
+  {ma:"nd",ten:"Phân công rõ người, rõ việc, rõ thời gian",d:20,nang:true,truong:"noidung",can:"Văn bản phải phân công rõ người, rõ việc, rõ thời gian",
+   xet:function(v){return (v.noidung||[]).filter(function(h){return dem(h[0])&&dem(h[1])&&dem(h[2])}).length>=3},
+   loi:"Chưa đủ 3 việc có người phụ trách và thời gian",goi:""},
+  {ma:"tc",ten:"Có phần tổ chức thực hiện",d:14,nang:false,truong:"tochuc",xet:function(v){return dem(v.tochuc)>=30},
+   can:"",loi:"Thiếu phần tổ chức thực hiện",goi:""}
+ ]
+};
+
+/* ---------- 5. QUYẾT ĐỊNH ---------- */
+MAU.qd={
+ ten:"QUYẾT ĐỊNH", kh:"QĐ", nhan:"Quyết định",
+ mota:"Quyết định phân công nhiệm vụ, thành lập tổ, công nhận kết quả",
+ truong:[
+  {k:"ngay",nhan:"Ngày ban hành",kieu:"ngay",mac:homNay},
+  {k:"ten",nhan:"Quyết định về việc",kieu:"chu",mac:function(){return "phân công nhiệm vụ cho đảng viên năm "+(new Date().getFullYear())}},
+  {k:"cancu",nhan:"Căn cứ (mỗi dòng một căn cứ)",kieu:"dong",
+   mac:function(){return "Căn cứ Điều lệ Đảng Cộng sản Việt Nam;\nCăn cứ Quy định số 208-QĐ/TW, ngày 26/7/2026 của Ban Chấp hành Trung ương Đảng về thi hành Điều lệ Đảng;\nXét đề nghị của chi uỷ chi bộ,"}},
+  {k:"dieu1",nhan:"Điều 1",kieu:"dai",
+   mac:function(){return "Phân công nhiệm vụ cho 18 đồng chí đảng viên của chi bộ năm "+(new Date().getFullYear())+" (có danh sách kèm theo)."}},
+  {k:"dieu2",nhan:"Điều 2",kieu:"dai",
+   mac:function(){return "Các đồng chí đảng viên có tên tại Điều 1 chịu trách nhiệm thực hiện nhiệm vụ được phân công, báo cáo kết quả tại kỳ sinh hoạt chi bộ hằng tháng."}},
+  {k:"dieu3",nhan:"Điều 3 (điều khoản thi hành)",kieu:"dai",
+   mac:function(){return "Quyết định này có hiệu lực kể từ ngày ký. Chi uỷ chi bộ và các đồng chí có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này."}}
+ ],
+ trichyeu:function(v){return v.ten||""},
+ than:function(v){
+  var b=[];
+  b.push({t:"can",x:(D.cfg.loaihinh==="ĐU"?"BAN CHẤP HÀNH ĐẢNG BỘ":"CHI BỘ ")+String(D.cfg.chibo||"").toUpperCase().replace(/^CHI BỘ /,"")});
+  dongs(v.cancu).forEach(function(c){b.push({t:"doan",x:c,ngh:true})});
+  b.push({t:"can",x:"QUYẾT ĐỊNH",dam:true});
+  b.push({t:"doan",x:"Điều 1. "+(v.dieu1||""),dieu:true});
+  b.push({t:"doan",x:"Điều 2. "+(v.dieu2||""),dieu:true});
+  b.push({t:"doan",x:"Điều 3. "+(v.dieu3||""),dieu:true});
+  return b;
+ },
+ kiem:[
+  {ma:"cc",ten:"Căn cứ đầy đủ, có căn cứ Điều lệ Đảng",d:16,nang:true,truong:"cancu",can:"Thể thức quyết định của Đảng",
+   xet:function(v){return dongs(v.cancu).length>=2&&/Điều lệ Đảng/i.test(v.cancu||"")},
+   loi:"Căn cứ chưa đủ hoặc thiếu căn cứ Điều lệ Đảng",goi:"Quyết định của chi bộ luôn căn cứ Điều lệ Đảng"},
+  {ma:"d1",ten:"Điều 1 rõ nội dung quyết định",d:16,nang:true,truong:"dieu1",xet:function(v){return dem(v.dieu1)>=25},can:"",
+   loi:"Điều 1 chưa rõ nội dung quyết định",goi:"Điều 1 phải nói rõ quyết định việc gì, với ai"},
+  {ma:"d2",ten:"Điều 2 đầy đủ",d:14,nang:false,truong:"dieu2",xet:function(v){return dem(v.dieu2)>=25},can:"",
+   loi:"Điều 2 còn sơ sài",goi:""},
+  {ma:"d3",ten:"Điều khoản thi hành nêu hiệu lực và trách nhiệm",d:14,nang:true,truong:"dieu3",can:"Quyết định phải có điều khoản thi hành",
+   xet:function(v){return /hiệu lực|thi hành/i.test(v.dieu3||"")},
+   loi:"Điều khoản thi hành chưa nêu hiệu lực và trách nhiệm thi hành",goi:"Ghi rõ có hiệu lực kể từ ngày ký và ai chịu trách nhiệm thi hành"}
+ ]
+};
+
+/* ---------- 6. TỜ TRÌNH ---------- */
+MAU.tt={
+ ten:"TỜ TRÌNH", kh:"TTr", nhan:"Tờ trình",
+ mota:"Trình đảng uỷ cấp trên xem xét, quyết định một việc",
+ truong:[
+  {k:"ngay",nhan:"Ngày ban hành",kieu:"ngay",mac:homNay},
+  {k:"ten",nhan:"Tờ trình về việc",kieu:"chu",mac:function(){return "đề nghị xét kết nạp quần chúng ưu tú vào Đảng"}},
+  {k:"kinhgui",nhan:"Kính gửi",kieu:"chu",mac:function(){return "Đảng uỷ xã xx"}},
+  {k:"lydo",nhan:"Lý do, cơ sở trình",kieu:"dai",
+   mac:function(){return "Thực hiện chương trình công tác năm của chi bộ về công tác phát triển đảng viên, chi bộ đã phân công đảng viên chính thức theo dõi, giúp đỡ quần chúng ưu tú."}},
+  {k:"noidung",nhan:"Nội dung trình",kieu:"dai",
+   mac:function(){return "Qua theo dõi, quần chúng có phẩm chất chính trị, đạo đức tốt, hoàn thành tốt nhiệm vụ được giao, được tập thể tín nhiệm. Chi bộ đã họp ngày 20 tháng trước, có 17/17 đồng chí có mặt tán thành, đạt 100%."}},
+  {k:"kiennghi",nhan:"Kiến nghị, đề nghị",kieu:"dai",
+   mac:function(){return "Chi bộ kính đề nghị Đảng uỷ xã xem xét, quyết định theo thẩm quyền."}}
+ ],
+ trichyeu:function(v){return v.ten||""},
+ than:function(v){
+  var b=[];
+  if(dem(v.kinhgui))b.push({t:"kg",x:"Kính gửi: "+v.kinhgui});
+  b.push({t:"doan",x:v.lydo});
+  b.push({t:"doan",x:v.noidung});
+  b.push({t:"doan",x:v.kiennghi});
+  b.push({t:"doanK",x:"Chi bộ trân trọng báo cáo và kính đề nghị./."});
+  return b;
+ },
+ kiem:[
+  {ma:"kg",ten:"Có nơi kính gửi",d:14,nang:true,truong:"kinhgui",can:"Hướng dẫn 05-HD/VPTW - tờ trình phải ghi nơi kính gửi",
+   xet:function(v){return dem(v.kinhgui)>0},loi:"Chưa ghi nơi kính gửi",goi:""},
+  {ma:"ld",ten:"Lý do trình đầy đủ",d:16,nang:true,truong:"lydo",xet:function(v){return dem(v.lydo)>=40},can:"",
+   loi:"Lý do trình còn sơ sài",goi:""},
+  {ma:"nd",ten:"Nội dung trình có số liệu cụ thể",d:20,nang:true,truong:"noidung",can:"Nội dung trình phải có căn cứ, số liệu",
+   xet:function(v){return dem(v.noidung)>=60&&coSo(v.noidung)},
+   loi:"Nội dung trình chưa có số liệu cụ thể",goi:"Ghi rõ kết quả biểu quyết, ngày họp"},
+  {ma:"kn",ten:"Có kiến nghị rõ ràng",d:10,nang:false,truong:"kiennghi",xet:function(v){return dem(v.kiennghi)>=20},can:"",
+   loi:"Chưa nêu rõ kiến nghị",goi:""}
+ ]
+};
+
+/* ---------- 7. CÔNG VĂN ---------- */
+MAU.cv={
+ ten:"", kh:"CV", khongTenLoai:true, nhan:"Công văn",
+ mota:"Trao đổi, đôn đốc, trả lời công việc; không ghi tên loại",
+ truong:[
+  {k:"ngay",nhan:"Ngày ban hành",kieu:"ngay",mac:homNay},
+  {k:"vv",nhan:"Về việc (trích yếu)",kieu:"chu",mac:function(){return "đôn đốc nộp đảng phí quý"}},
+  {k:"kinhgui",nhan:"Kính gửi",kieu:"chu",mac:function(){return "Các đồng chí đảng viên Chi bộ thôn xx"}},
+  {k:"noidung",nhan:"Nội dung",kieu:"dai",
+   mac:function(){return "Thực hiện Quy định số 01-QĐ/TW, ngày 03/02/2026 của Bộ Chính trị về chế độ đảng phí, chi bộ đề nghị các đồng chí đảng viên nộp đảng phí đầy đủ, đúng mức đóng theo quy định."}},
+  {k:"denghi",nhan:"Đề nghị, thời hạn",kieu:"dai",
+   mac:function(){return "Thời hạn nộp trước ngày 25 hằng tháng cho đồng chí phụ trách thu đảng phí của chi bộ. Đề nghị các đồng chí nghiêm túc thực hiện."}}
+ ],
+ trichyeu:function(v){return v.vv||""},
+ than:function(v){
+  var b=[];
+  if(dem(v.kinhgui))b.push({t:"kg",x:"Kính gửi: "+v.kinhgui});
+  b.push({t:"doan",x:v.noidung});
+  b.push({t:"doan",x:v.denghi});
+  b.push({t:"doanK",x:"Chi bộ đề nghị các đồng chí quan tâm thực hiện./."});
+  return b;
+ },
+ kiem:[
+  {ma:"vv",ten:"Trích yếu về việc rõ ràng",d:18,nang:true,truong:"vv",can:"Hướng dẫn 05-HD/VPTW - công văn không ghi tên loại, trích yếu đặt dưới số và ký hiệu",
+   xet:function(v){return dem(v.vv)>=8},loi:"Trích yếu về việc quá ngắn hoặc chưa có",goi:"Viết như: đôn đốc nộp đảng phí quý I"},
+  {ma:"kg",ten:"Có nơi kính gửi",d:16,nang:true,truong:"kinhgui",can:"Hướng dẫn 05-HD/VPTW",
+   xet:function(v){return dem(v.kinhgui)>0},loi:"Công văn bắt buộc có nơi kính gửi",goi:""},
+  {ma:"nd",ten:"Nội dung đầy đủ",d:16,nang:true,truong:"noidung",xet:function(v){return dem(v.noidung)>=50},can:"",
+   loi:"Nội dung còn sơ sài",goi:""},
+  {ma:"dn",ten:"Có đề nghị và thời hạn",d:10,nang:false,truong:"denghi",xet:function(v){return dem(v.denghi)>=25},can:"",
+   loi:"Chưa nêu rõ đề nghị và thời hạn",goi:""}
+ ]
+};
+
+/* ---------- 8. GIẤY MỜI ---------- */
+MAU.gm={
+ ten:"GIẤY MỜI", kh:"GM", nhan:"Giấy mời",
+ mota:"Mời đảng viên dự sinh hoạt, dự hội nghị",
+ truong:[
+  {k:"ngay",nhan:"Ngày ban hành",kieu:"ngay",mac:homNay},
+  {k:"kinhgui",nhan:"Kính gửi",kieu:"chu",mac:function(){return "Đồng chí đảng viên Chi bộ thôn xx"}},
+  {k:"viec",nhan:"Trân trọng kính mời dự",kieu:"chu",mac:function(){return "kỳ sinh hoạt chi bộ thường kỳ tháng "+hai(new Date().getMonth()+2)}},
+  {k:"ngayhop",nhan:"Ngày họp",kieu:"ngay",mac:homNay},
+  {k:"giohop",nhan:"Giờ họp",kieu:"gio",mac:function(){return "19:30"}},
+  {k:"diadiem",nhan:"Địa điểm",kieu:"chu",mac:function(){return "Nhà văn hoá thôn xx"}},
+  {k:"thanhphan",nhan:"Thành phần",kieu:"chu",mac:function(){return "Toàn thể đảng viên trong chi bộ"}},
+  {k:"luuy",nhan:"Lưu ý khi dự",kieu:"dai",
+   mac:function(){return "Đề nghị các đồng chí nghiên cứu trước tài liệu đã gửi, chuẩn bị ý kiến thảo luận và dự đúng giờ. Đồng chí nào vắng mặt phải báo cáo chi uỷ và nêu rõ lý do."}}
+ ],
+ trichyeu:function(v){return "dự "+(v.viec||"")},
+ than:function(v){
+  var b=[];
+  if(dem(v.kinhgui))b.push({t:"kg",x:"Kính gửi: "+v.kinhgui});
+  b.push({t:"doan",x:(D.cfg.chibo||"Chi bộ")+" trân trọng kính mời đồng chí dự "+(v.viec||"")+"."});
+  b.push({t:"doanK",x:"Thời gian: "+gioVN(v.giohop)+", "+ngayVN(v.ngayhop)+"."});
+  b.push({t:"doanK",x:"Địa điểm: "+(v.diadiem||"")+"."});
+  b.push({t:"doanK",x:"Thành phần: "+(v.thanhphan||"")+"."});
+  b.push({t:"doan",x:v.luuy});
+  b.push({t:"doanK",x:"Rất mong các đồng chí có mặt đầy đủ, đúng giờ./."});
+  return b;
+ },
+ kiem:[
+  {ma:"kg",ten:"Có nơi kính gửi",d:14,nang:true,truong:"kinhgui",can:"Hướng dẫn 05-HD/VPTW",
+   xet:function(v){return dem(v.kinhgui)>0},loi:"Chưa ghi nơi kính gửi",goi:""},
+  {ma:"tg",ten:"Đủ ngày, giờ và địa điểm họp",d:20,nang:true,truong:"ngayhop",can:"Giấy mời phải đủ thời gian, địa điểm",
+   xet:function(v){return !!v.ngayhop&&!!v.giohop&&dem(v.diadiem)>0},
+   loi:"Thiếu ngày, giờ hoặc địa điểm họp",goi:"Đây là lỗi làm đảng viên đi sai giờ, sai chỗ"},
+  {ma:"tp",ten:"Ghi rõ thành phần dự",d:14,nang:true,truong:"thanhphan",xet:function(v){return dem(v.thanhphan)>=8},can:"",
+   loi:"Chưa ghi rõ thành phần dự",goi:""},
+  {ma:"lu",ten:"Có lưu ý để đảng viên chuẩn bị trước",d:12,nang:false,truong:"luuy",xet:function(v){return dem(v.luuy)>=25},can:"",
+   loi:"Nên ghi lưu ý để đảng viên chuẩn bị trước",goi:"Hướng dẫn 42 yêu cầu gửi tài liệu trước ít nhất 01 ngày"}
+ ]
+};
+
+var THUTU=["nq","bb","bc","kh","qd","tt","cv","gm"];
+/* ===== TRANG SOẠN VĂN BẢN ===== */
+function soTiep(loai){
+  var m=0;D.vb.forEach(function(x){if(x.loai===loai&&x.nk===D.cfg.nhiemky&&(+x.so||0)>m)m=+x.so});
+  return m+1;
+}
+function moMau(k){
+  var mau=MAU[k],v={};
+  mau.truong.forEach(function(t){v[t.k]=t.mac?t.mac():(t.kieu==="chon"?t.chon[0]:(t.kieu==="bang"?[]:""))});
+  vbDang={id:ma(),loai:k,so:soTiep(k),nk:D.cfg.nhiemky,noinhan:D.cfg.noinhan,v:v,kq:null,moi:true};
+  trang="soan";window.scrollTo(0,0);ve();
+}
+function moLai(id){
+  var x=D.vb.filter(function(y){return y.id===id})[0];if(!x)return;
+  vbDang=JSON.parse(JSON.stringify(x));vbDang.moi=false;trang="soan";window.scrollTo(0,0);ve();
+}
+function ghi(k,gt){ vbDang.v[k]=gt; danhDau(); lamMoiGiay() }
+function ghiB(k,i,j,gt){ if(!vbDang.v[k])vbDang.v[k]=[]; if(!vbDang.v[k][i])vbDang.v[k][i]=[];
+  vbDang.v[k][i][j]=gt; danhDau(); lamMoiGiay() }
+function ghiVb(k,gt){ vbDang[k]=gt; danhDau(); lamMoiGiay() }
+function themHang(k,n){ if(!vbDang.v[k])vbDang.v[k]=[]; var h=[];for(var i=0;i<n;i++)h.push("");
+  vbDang.v[k].push(h); danhDau(); ve() }
+function boHang(k,i){ vbDang.v[k].splice(i,1); danhDau(); ve() }
+function lamMoiGiay(){ var g=$("#xem"); if(g){ g.innerHTML=veGiay(vbDang); vuaManHinh() } }
+
+function veSoan(){
+  if(!vbDang){
+    return '<div class="the"><h3>Chọn loại văn bản cần soạn</h3>'+
+      '<p>Mẫu dựng theo Quy định 399-QĐ/TW và Hướng dẫn 05-HD/VPTW. Soạn xong, máy soát lại rồi mới cho in.</p>'+
+      THUTU.map(function(k){var m=MAU[k];
+        return '<div class="hang"><div class="t"><b>'+at(m.nhan)+'</b><small>'+at(m.mota)+'</small></div>'+
+        '<button class="nut nho" onclick="moMau(\''+k+'\')">Soạn</button></div>'}).join("")+
+      '</div>';
+  }
+  var mau=MAU[vbDang.loai];
+  var h='<div class="khongIn">';
+  h+='<div class="hangNut" style="margin-bottom:12px">'+
+     '<button class="nut xam nho" onclick="doiTrang(\'soan\')">‹ Mẫu khác</button>'+
+     '<button class="nut phu nho" onclick="luuVanBan()">Lưu vào sổ</button>'+
+     '<button class="nut nho" onclick="kiemRoiIn()">Kiểm tra rồi in</button></div>';
+  h+='<div class="the"><h3>'+at(mau.nhan)+'</h3><p>'+at(mau.mota)+'</p>';
+  if(!mau.khongSo){
+    h+='<label class="o"><span>Số văn bản</span><input type="number" min="1" value="'+(vbDang.so||1)+
+      '" oninput="ghiVb(\'so\',this.value)"><div class="goiy">Số ghi liên tục từ 01 cho mỗi tên loại trong một nhiệm kỳ cấp uỷ. Ký hiệu: '+
+      at(vbDang.so<10?"Số 0"+(+vbDang.so||1):"Số "+(+vbDang.so||1))+'-'+at(mau.kh)+'/'+at(D.cfg.loaihinh||"CB")+'</div></label>';
+  }
+  mau.truong.forEach(function(t){h+=veO(t,vbDang.v[t.k])});
+  if(!mau.kyDoi){
+    h+='<label class="o"><span>Nơi nhận</span><textarea oninput="ghiVb(\'noinhan\',this.value)" style="min-height:70px">'+
+      at(vbDang.noinhan||"")+'</textarea><div class="goiy">Mỗi nơi nhận một dòng, dòng cuối là Lưu chi bộ</div></label>';
+  }
+  h+='</div><div id="kq"></div></div>';
+  h+='<div class="nhacnho khongIn">Bản dưới đây là bản in thật, khổ A4, lề trên 20 mm, dưới 20 mm, trái 30 mm, phải 15 mm. '+
+     'Khi in nhớ chọn khổ A4, bỏ dấu tích Đầu trang và chân trang của trình duyệt, lề đặt là Không.</div>';
+  h+='<div class="khungGiay" id="xem">'+veGiay(vbDang)+'</div>';
+  h+='<div class="hangNut khongIn" style="margin-bottom:20px">'+
+     '<button class="nut" onclick="kiemRoiIn()">Kiểm tra rồi in</button>'+
+     '<button class="nut phu" onclick="luuVanBan()">Lưu vào sổ</button></div>';
+  return h;
+}
+function veO(t,gt){
+  var h='<label class="o"><span>'+at(t.nhan)+(t.nang===false?"":"")+'</span>';
+  if(t.kieu==="dai")h+='<textarea oninput="ghi(\''+t.k+'\',this.value)">'+at(gt||"")+'</textarea>';
+  else if(t.kieu==="dong")h+='<textarea style="min-height:74px" oninput="ghi(\''+t.k+'\',this.value)">'+at(gt||"")+'</textarea>';
+  else if(t.kieu==="so")h+='<input type="number" value="'+at(gt)+'" oninput="ghi(\''+t.k+'\',this.value)">';
+  else if(t.kieu==="ngay")h+='<input type="date" value="'+at(gt)+'" oninput="ghi(\''+t.k+'\',this.value)">';
+  else if(t.kieu==="gio")h+='<input type="time" value="'+at(gt)+'" oninput="ghi(\''+t.k+'\',this.value)">';
+  else if(t.kieu==="chon"){h+='<select onchange="ghi(\''+t.k+'\',this.value)">'+
+    t.chon.map(function(c){return '<option'+(c===gt?" selected":"")+'>'+at(c)+'</option>'}).join("")+'</select>'}
+  else if(t.kieu==="bang"){
+    var hh=gt||[];
+    h+='<table class="banglv"><tr>'+t.cot.map(function(c){return '<th>'+at(c)+'</th>'}).join("")+'<th></th></tr>';
+    hh.forEach(function(r,i){
+      h+='<tr>'+t.cot.map(function(c,j){
+        return '<td><input type="text" value="'+at(r[j]||"")+'" oninput="ghiB(\''+t.k+'\','+i+','+j+',this.value)"></td>'}).join("")+
+        '<td style="width:30px;text-align:center"><button class="nut xam nho" style="padding:3px 7px" onclick="boHang(\''+t.k+'\','+i+')">✕</button></td></tr>';
+    });
+    h+='</table><button class="nut xam nho" style="margin-top:6px" onclick="themHang(\''+t.k+'\','+t.cot.length+')">+ Thêm dòng</button>';
+  }
+  else h+='<input type="text" value="'+at(gt||"")+'" oninput="ghi(\''+t.k+'\',this.value)">';
+  if(t.goiy)h+='<div class="goiy">'+at(t.goiy)+'</div>';
+  return h+'</label>';
+}
+
+/* ===== DỰNG TRANG GIẤY A4 ===== */
+function veGiay(vb){
+  var mau=MAU[vb.loai],v=vb.v,c=D.cfg;
+  var ty=mau.trichyeu?mau.trichyeu(v):"";
+  var h='<div class="giay">';
+  h+='<div class="gDau"><div class="gTrai">'+
+     '<div class="gCqTren">'+at((c.dangbo||"").toUpperCase())+'</div>'+
+     '<div class="gCq">'+at((c.chibo||"").toUpperCase())+'</div>'+
+     '<div class="gSao">*</div>';
+  if(!mau.khongSo)h+='<div class="gSo">Số '+hai(vb.so)+'-'+at(mau.kh)+'/'+at(c.loaihinh||"CB")+'</div>';
+  if(mau.khongTenLoai&&dem(ty))h+='<div class="gVv">V/v '+at(ty)+'</div>';
+  h+='</div><div class="gPhai">'+
+     '<div class="gQh">ĐẢNG CỘNG SẢN VIỆT NAM</div><div class="gGach"></div>'+
+     '<div class="gNgay">'+at(c.diadanh||"")+', '+at(ngayVN(v.ngay))+'</div></div></div>';
+  if(!mau.khongTenLoai){
+    h+='<div class="gTen"><b>'+at(mau.ten)+'</b>'+(dem(ty)?'<span>'+at(ty)+'</span>':"")+
+       '<div class="gGach2"></div></div>';
+  }
+  (mau.than(v)||[]).forEach(function(b){
+    var x=at(b.x||"");
+    if(b.t==="muc")h+='<p class="gMuc">'+x+'</p>';
+    else if(b.t==="muc2")h+='<p class="gMuc2">'+x+'</p>';
+    else if(b.t==="doanK")h+='<p class="kdong">'+x+'</p>';
+    else if(b.t==="can")h+='<p class="gCan"'+(b.dam?' style="font-weight:bold"':'')+'>'+x+'</p>';
+    else if(b.t==="kg")h+='<p class="gCan gNghieng">'+x+'</p>';
+    else if(b.t==="bang"){
+      h+='<table class="bg"><tr>'+b.dau.map(function(d,i){
+        return '<th'+(b.rong?' style="width:'+b.rong[i]+'"':'')+'>'+at(d)+'</th>'}).join("")+'</tr>';
+      (b.hang||[]).forEach(function(r){
+        h+='<tr>'+r.map(function(o,i){return '<td'+(i===0?' style="text-align:center"':'')+'>'+at(o)+'</td>'}).join("")+'</tr>'});
+      if(!b.hang||!b.hang.length)h+='<tr><td colspan="'+b.dau.length+'" style="text-align:center">(chưa nhập)</td></tr>';
+      h+='</table>';
+    }
+    else if(b.t==="doan"){
+      if(b.dieu){var m=x.match(/^(Điều \d+\.)([\s\S]*)$/);
+        h+='<p>'+(m?'<b>'+m[1]+'</b>'+m[2]:x)+'</p>'}
+      else h+='<p'+(b.ngh?' class="gNghieng"':'')+'>'+x+'</p>';
+    }
+  });
+  var qh=(D.cfg.loaihinh==="ĐU")?"T/M ĐẢNG UỶ":"T/M CHI BỘ";
+  h+='<div class="gKy">';
+  if(mau.kyDoi){
+    h+='<div class="gNguoiKy" style="flex:1"><div class="qh" style="visibility:hidden">.</div><div class="cv">THƯ KÝ</div><div class="ht">'+at(v.thuky||"")+'</div></div>';
+    h+='<div class="gNguoiKy"><div class="qh">'+qh+'</div><div class="cv">BÍ THƯ</div><div class="ht">'+at(c.bithu||"")+'</div></div>';
+  }else{
+    h+='<div class="gNn"><u>Nơi nhận:</u><br>'+xuong(vb.noinhan||"")+'</div>';
+    h+='<div class="gNguoiKy"><div class="qh">'+qh+'</div><div class="cv">BÍ THƯ</div><div class="ht">'+at(c.bithu||"")+'</div></div>';
+  }
+  h+='</div></div>';
+  return h;
+}
+
+/* ===== KIỂM TRA, CHẤM ĐIỂM TRƯỚC KHI XUẤT ===== */
+function chamVanBan(vb){
+  var mau=MAU[vb.loai],v=vb.v,c=D.cfg,ds=[];
+  function dat(ten,d,ok,nang,loi,goi,can,truong){
+    ds.push({ten:ten,d:d,duoc:ok?d:0,ok:!!ok,nang:!!nang,loi:loi,goi:goi,can:can,truong:truong,nhom:"Thể thức"})}
+
+  dat("Tiêu đề Đảng Cộng sản Việt Nam",3,true,true,"","",
+      "Hướng dẫn 05-HD/VPTW - thành phần thể thức bắt buộc","");
+  dat("Tên cơ quan ban hành và cấp trên trực tiếp",6,dem(c.chibo)>0&&dem(c.dangbo)>0,true,
+      "Chưa điền tên chi bộ hoặc tên đảng bộ cấp trên","Vào Cài đặt để điền một lần, dùng cho mọi văn bản",
+      "Hướng dẫn 05-HD/VPTW - tên cơ quan ban hành đặt dưới tên cơ quan cấp trên","");
+  if(mau.khongSo){
+    dat("Số và ký hiệu văn bản",7,true,false,"","","Biên bản không đánh số và ký hiệu văn bản","");
+  }else{
+    var trung=D.vb.filter(function(x){return x.id!==vb.id&&x.loai===vb.loai&&x.nk===vb.nk&&(+x.so)===(+vb.so)}).length>0;
+    dat("Số và ký hiệu văn bản",7,(+vb.so)>=1&&!trung,true,
+      trung?"Số "+hai(vb.so)+"-"+mau.kh+" đã dùng cho văn bản khác trong nhiệm kỳ này":"Số văn bản chưa hợp lệ",
+      "Số ghi liên tục từ 01 cho mỗi tên loại trong một nhiệm kỳ cấp uỷ",
+      "Hướng dẫn 05-HD/VPTW - số nhỏ hơn 10 phải có số 0 đứng trước","");
+  }
+  var ng=v.ngay||"",tre=ng&&ng>homNay();
+  dat("Địa danh, ngày tháng năm ban hành",6,dem(c.diadanh)>0&&!!ng,true,
+      !ng?"Chưa chọn ngày ban hành":"Chưa điền địa danh của chi bộ",
+      "Địa danh là tên đơn vị hành chính nơi chi bộ đặt trụ sở",
+      "Hướng dẫn 05-HD/VPTW - ngày dưới 10 và tháng dưới 3 phải thêm số 0","ngay");
+  if(tre)ds.push({ten:"Ngày ban hành",d:0,duoc:0,ok:false,nang:false,
+      loi:"Ngày ban hành đang ở phía trước ngày hôm nay",goi:"Nếu chưa tới ngày đó thì chưa nên ký, chưa nên đóng dấu",
+      can:"",truong:"ngay",nhom:"Thể thức"});
+  var ty=mau.trichyeu?mau.trichyeu(v):"",tyOk=dem(ty)>=10&&!/\.$/.test(ty.trim())&&ty!==ty.toUpperCase();
+  dat(mau.khongTenLoai?"Trích yếu về việc":"Tên loại và trích yếu nội dung",6,tyOk,true,
+      dem(ty)<10?"Trích yếu quá ngắn hoặc chưa có":"Trích yếu không kết thúc bằng dấu chấm và không viết hoa toàn bộ",
+      "Trích yếu nói gọn văn bản nói về việc gì",
+      "Hướng dẫn 05-HD/VPTW - trích yếu công văn đặt dưới số và ký hiệu, in nghiêng cỡ 12",
+      mau.khongTenLoai?"vv":(mau.truong.filter(function(t){return t.k==="ten"}).length?"ten":""));
+  dat("Quyền hạn, chức vụ, họ tên người ký",7,dem(c.bithu)>0,true,
+      "Chưa điền họ tên bí thư chi bộ","Vào Cài đặt điền họ tên người ký",
+      "Hướng dẫn 05-HD/VPTW - ghi T/M CHI BỘ, dòng dưới là chức vụ BÍ THƯ","");
+  if(mau.kyDoi){
+    dat("Chữ ký thư ký và chủ trì",5,dem(v.thuky)>0,true,"Biên bản thiếu họ tên thư ký",
+      "Biên bản phải có cả chữ ký thư ký và chủ trì","Hướng dẫn 42-HD/BTCTW - thư ký trình bày biên bản","thuky");
+  }else{
+    var nn=dongs(vb.noinhan);
+    dat("Nơi nhận",5,nn.length>=1&&/lưu/i.test(vb.noinhan||""),false,
+      "Nơi nhận chưa có dòng Lưu","Dòng cuối của nơi nhận luôn là Lưu chi bộ",
+      "Hướng dẫn 05-HD/VPTW - nơi nhận đặt ở góc trái, dưới nội dung","");
+  }
+  (mau.kiem||[]).forEach(function(k){
+    var ok=false;try{ok=!!k.xet(v)}catch(e){ok=false}
+    ds.push({ten:k.ten||k.loi,d:k.d,duoc:ok?k.d:0,ok:ok,nang:!!k.nang,loi:k.loi,goi:k.goi,can:k.can,truong:k.truong,nhom:"Nội dung"});
+  });
+  var tong=0,toi=0,loiNang=0;
+  ds.forEach(function(x){tong+=x.duoc;toi+=x.d;if(!x.ok&&x.nang)loiNang++});
+  return {ds:ds,tong:Math.round(tong),toi:toi,loiNang:loiNang};
+}
+function mucVanBan(d,loiNang){
+  if(loiNang===0&&d>=90)return {t:"Đạt chuẩn, in được",c:"tot"};
+  if(d>=70)return {t:"Còn phải sửa",c:"kha"};
+  return {t:"Chưa dùng được",c:"kem"};
+}
+function veKetQua(kq){
+  var m=mucVanBan(kq.tong,kq.loiNang),pc=Math.max(0,Math.min(100,kq.tong));
+  var h='<div class="the" id="bangKQ"><h3>Kết quả soát trước khi in</h3>'+
+    '<p>Thể thức theo Hướng dẫn 05-HD/VPTW, nội dung theo Hướng dẫn 42-HD/BTCTW</p>'+
+    '<div class="diemTo"><div class="vong" style="--pc:'+pc+'%"><i>'+kq.tong+'</i></div>'+
+    '<div><span class="nhan '+m.c+'">'+at(m.t)+'</span>'+
+    '<div style="font-size:12.5px;color:var(--xam);margin-top:5px">'+kq.tong+'/'+kq.toi+' điểm · '+
+    (kq.loiNang?kq.loiNang+" lỗi phải sửa":"không còn lỗi phải sửa")+'</div></div></div>';
+  ["Thể thức","Nội dung"].forEach(function(n){
+    var g=kq.ds.filter(function(x){return x.nhom===n}),dg=0,tg=0;
+    g.forEach(function(x){dg+=x.duoc;tg+=x.d});
+    h+='<h4 style="margin:12px 0 4px;font-size:13px;color:#53463f">'+n+' · '+dg+'/'+tg+' điểm</h4><ul class="loiList">';
+    g.forEach(function(x){
+      h+='<li class="'+(x.ok?"":(x.nang?"sai":"nhe"))+'"><span class="ch">'+(x.ok?"✓":(x.nang?"!":"~"))+'</span><div>'+
+        (x.ok?at(x.ten||x.loi||"Đạt"):'<b>'+at(x.loi)+'</b>')+
+        (x.ok?"":(x.goi?'<span class="can">'+at(x.goi)+'</span>':""))+
+        (x.can?'<span class="can">Căn cứ: '+at(x.can)+'</span>':"")+
+        (!x.ok&&x.truong?'<br><button onclick="nhay(\''+x.truong+'\')">Sửa ngay</button>':"")+
+        '</div></li>';
+    });
+    h+='</ul>';
+  });
+  h+='<div class="hangNut" style="margin-top:12px"><button class="nut" onclick="inThat()">In ra giấy A4</button>'+
+     '<button class="nut phu" onclick="luuVanBan()">Lưu vào sổ</button></div></div>';
+  return h;
+}
+function nhay(k){
+  var mau=MAU[vbDang.loai],i=mau.truong.map(function(t){return t.k}).indexOf(k);
+  var o=$$("#noi label.o");var tim=null;
+  o.forEach(function(l){ if(l.querySelector("span")&&l.querySelector("span").textContent===((mau.truong[i]||{}).nhan||""))tim=l });
+  if(!tim)tim=o[0];
+  if(tim){var f=tim.querySelector("input,textarea,select");
+    tim.scrollIntoView({behavior:"smooth",block:"center"}); if(f)setTimeout(function(){f.focus()},300)}
+}
+function kiemRoiIn(){
+  var kq=chamVanBan(vbDang);vbDang.kq=kq;
+  $("#kq").innerHTML=veKetQua(kq);
+  $("#bangKQ").scrollIntoView({behavior:"smooth",block:"start"});
+  if(kq.loiNang>0){
+    moHop("Còn "+kq.loiNang+" lỗi phải sửa",
+     '<p style="font-size:14px;margin:0 0 10px">Văn bản đang được '+kq.tong+'/'+kq.toi+
+     ' điểm. Nên sửa hết lỗi màu đỏ rồi hãy in, vì đây là những lỗi cấp trên hay nhắc khi kiểm tra hồ sơ chi bộ.</p>',
+     '<button class="nut" onclick="dongHop()">Để tôi sửa</button>'+
+     '<button class="nut xam" onclick="dongHop();inThat()">Vẫn in</button>');
+  }
+}
+function inThat(){ dongHop(); setTimeout(function(){window.print()},120) }
+function luuVanBan(){
+  if(!vbDang)return;
+  if(!vbDang.kq)vbDang.kq=chamVanBan(vbDang);
+  var b={id:vbDang.id,loai:vbDang.loai,so:+vbDang.so||0,nk:vbDang.nk,noinhan:vbDang.noinhan,
+    v:vbDang.v,diem:vbDang.kq.tong,loiNang:vbDang.kq.loiNang,
+    ty:(MAU[vbDang.loai].trichyeu?MAU[vbDang.loai].trichyeu(vbDang.v):""),ngay:vbDang.v.ngay||homNay()};
+  var i=-1;D.vb.forEach(function(x,j){if(x.id===b.id)i=j});
+  if(i>=0)D.vb[i]=b;else D.vb.unshift(b);
+  vbDang.moi=false;
+  if(luu()){daLuu();bao("Đã lưu vào sổ văn bản")}else bao("Máy không cho lưu");
+  ve();
+}
+/* ===== CHẤM ĐIỂM CHẤT LƯỢNG SINH HOẠT CHI BỘ =====
+   Khung 7 nhóm tiêu chí, tổng 100 điểm, theo Hướng dẫn 42-HD/BTCTW ngày 28/10/2025 */
+var KHUNG=[
+ {k:"t1",t:"Chấp hành thời gian, thời lượng sinh hoạt",d:5,
+  g:"Sinh hoạt đúng ngày đã định, thời lượng tối thiểu 90 phút; ghép sinh hoạt chuyên đề thì tối thiểu 120 phút"},
+ {k:"t2",t:"Tỷ lệ đảng viên dự sinh hoạt",d:5,
+  g:"Tính cả đảng viên dự trực tuyến; đạt từ 90% trở lên mới được điểm tối đa"},
+ {k:"t3",t:"Công tác chuẩn bị sinh hoạt",d:10,
+  g:"Chi uỷ họp thống nhất nội dung, dự thảo nghị quyết, báo trước cho đảng viên và cấp uỷ viên theo dõi, gửi tài liệu trước ít nhất 01 ngày"},
+ {k:"t4a",t:"Tổ chức sinh hoạt: thực hiện các bước quy trình",d:5,
+  g:"Đủ ba phần mở đầu, tiến hành, kết thúc theo Hướng dẫn 42",nhom:"Tổ chức sinh hoạt (40 điểm)"},
+ {k:"t4b",t:"Tổ chức sinh hoạt: nội dung sinh hoạt",d:25,
+  g:"Đủ công tác chính trị tư tưởng, học tập và làm theo Bác, đánh giá nhiệm vụ tháng, xây dựng Đảng, đảng phí, nhiệm vụ tháng tới"},
+ {k:"t4c",t:"Tổ chức sinh hoạt: điều hành của chủ trì",d:10,
+  g:"Bí thư định hướng thảo luận, gợi mở, xử lý ý kiến, không đọc một mạch hết buổi"},
+ {k:"t5",t:"Thực hiện nguyên tắc tổ chức, sinh hoạt đảng",d:5,
+  g:"Tập trung dân chủ, tự phê bình và phê bình, biểu quyết đúng quy định"},
+ {k:"t6",t:"Kết quả lãnh đạo thực hiện kết luận, nghị quyết kỳ trước",d:30,
+  g:"Việc đã giao kỳ trước làm đến đâu, ai chưa làm, vì sao"},
+ {k:"t7",t:"Kết thúc sinh hoạt",d:5,
+  g:"Kết luận, thông qua nghị quyết, tự đánh giá chất lượng buổi sinh hoạt, thư ký trình bày biên bản"}
+];
+function moCham(){
+  var d={};KHUNG.forEach(function(x){d[x.k]=x.d});
+  cdDang={id:ma(),ngay:homNay(),thang:new Date().getMonth()+1,loai:"Thường kỳ",d:d,ghichu:""};
+  trang="cham";window.scrollTo(0,0);ve();
+}
+function ghiCham(k,gt){
+  var mx=0;KHUNG.forEach(function(x){if(x.k===k)mx=x.d});
+  var n=Math.max(0,Math.min(mx,parseFloat(gt)||0));
+  cdDang.d[k]=n;danhDau();
+  var t=tongCham(cdDang);
+  var o=$("#tongCham");if(o)o.innerHTML=veTongCham(t);
+}
+function ghiChamO(k,gt){cdDang[k]=gt;danhDau();var t=tongCham(cdDang);var o=$("#tongCham");if(o)o.innerHTML=veTongCham(t)}
+function tongCham(c){var s=0;KHUNG.forEach(function(x){s+=(+c.d[x.k]||0)});return Math.round(s*10)/10}
+function veTongCham(t){
+  var xl=xepLoai(t),c=t>=90?"tot":t>=70?"kha":t>=50?"":"kem";
+  return '<div class="diemTo"><div class="vong" style="--pc:'+Math.max(0,Math.min(100,t))+'%"><i>'+t+'</i></div>'+
+   '<div><span class="nhan '+c+'">Xếp loại '+xl.toLowerCase()+'</span>'+
+   '<div style="font-size:12.5px;color:var(--xam);margin-top:5px">Tốt từ 90 điểm · khá từ 70 · trung bình từ 50 · dưới 50 là kém</div></div></div>';
+}
+function veCham(){
+  if(!cdDang){
+    var h='<div class="the"><h3>Chấm điểm chất lượng sinh hoạt chi bộ</h3>'+
+      '<p>Khung 7 nhóm tiêu chí, tổng 100 điểm theo Hướng dẫn 42-HD/BTCTW ngày 28/10/2025</p>'+
+      '<div class="hangNut"><button class="nut" onclick="moCham()">Chấm kỳ sinh hoạt mới</button></div></div>';
+    if(D.cd.length){
+      h+='<div class="the"><h3>Các kỳ đã chấm</h3>';
+      D.cd.forEach(function(c){
+        var t=tongCham(c),xl=xepLoai(t);
+        h+='<div class="hang"><div class="t"><b>Tháng '+hai(c.thang)+' · '+at(c.loai)+'</b>'+
+         '<small>'+at(ngayVN(c.ngay))+'</small></div>'+
+         '<span class="nhan '+(t>=90?"tot":t>=70?"kha":t>=50?"":"kem")+'">'+t+' · '+at(xl)+'</span>'+
+         '<button class="nut xam nho" onclick="moChamLai(\''+c.id+'\')">Mở</button></div>';
+      });
+      h+='</div>';
+    }
+    return h;
+  }
+  var t=tongCham(cdDang);
+  var h='<div class="khongIn"><div class="hangNut" style="margin-bottom:12px">'+
+   '<button class="nut xam nho" onclick="doiTrang(\'cham\')">‹ Quay lại</button>'+
+   '<button class="nut phu nho" onclick="luuCham()">Lưu kỳ chấm</button>'+
+   '<button class="nut nho" onclick="inPhieu()">In phiếu chấm</button></div>';
+  h+='<div class="the"><h3>Phiếu chấm điểm kỳ sinh hoạt</h3>'+
+   '<div class="luoi ba">'+
+   '<label class="o"><span>Tháng</span><input type="number" value="'+(cdDang.thang)+'" oninput="ghiChamO(\'thang\',this.value)"></label>'+
+   '<label class="o"><span>Ngày sinh hoạt</span><input type="date" value="'+at(cdDang.ngay)+'" oninput="ghiChamO(\'ngay\',this.value)"></label>'+
+   '<label class="o"><span>Loại</span><select onchange="ghiChamO(\'loai\',this.value)">'+
+   ["Thường kỳ","Chuyên đề"].map(function(x){return '<option'+(x===cdDang.loai?" selected":"")+'>'+x+'</option>'}).join("")+
+   '</select></label></div>';
+  h+='<div id="tongCham">'+veTongCham(t)+'</div>';
+  var nhom="";
+  KHUNG.forEach(function(x){
+    if(x.nhom&&x.nhom!==nhom){nhom=x.nhom;h+='<h4 style="margin:14px 0 2px;font-size:13px;color:#53463f">'+at(nhom)+'</h4>'}
+    h+='<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--vien)">'+
+     '<div style="flex:1"><b style="font-size:13.5px">'+at(x.t)+'</b>'+
+     '<div style="font-size:11.5px;color:var(--xam);margin-top:2px">'+at(x.g)+'</div></div>'+
+     '<div style="flex:none;text-align:right"><input type="number" step="0.5" min="0" max="'+x.d+
+     '" value="'+(cdDang.d[x.k])+'" oninput="ghiCham(\''+x.k+'\',this.value)" style="width:72px;text-align:center">'+
+     '<div style="font-size:11px;color:var(--xam);margin-top:2px">tối đa '+x.d+'</div></div></div>';
+  });
+  h+='<label class="o" style="margin-top:12px"><span>Nhận xét của chi bộ</span>'+
+   '<textarea oninput="ghiChamO(\'ghichu\',this.value)" style="min-height:70px">'+at(cdDang.ghichu||"")+'</textarea></label>';
+  h+='</div></div>';
+  h+='<div class="khungGiay">'+vePhieu(cdDang)+'</div>';
+  return h;
+}
+function moChamLai(id){var c=D.cd.filter(function(x){return x.id===id})[0];if(!c)return;
+  cdDang=JSON.parse(JSON.stringify(c));trang="cham";window.scrollTo(0,0);ve()}
+function luuCham(){
+  var i=-1;D.cd.forEach(function(x,j){if(x.id===cdDang.id)i=j});
+  if(i>=0)D.cd[i]=cdDang;else D.cd.unshift(JSON.parse(JSON.stringify(cdDang)));
+  if(luu()){daLuu();bao("Đã lưu kỳ chấm điểm")}else bao("Máy không cho lưu");
+  ve();
+}
+function inPhieu(){setTimeout(function(){window.print()},120)}
+function vePhieu(c){
+  var t=tongCham(c),nhom="";
+  var h='<div class="giay"><div class="gDau"><div class="gTrai">'+
+   '<div class="gCqTren">'+at((D.cfg.dangbo||"").toUpperCase())+'</div>'+
+   '<div class="gCq">'+at((D.cfg.chibo||"").toUpperCase())+'</div><div class="gSao">*</div></div>'+
+   '<div class="gPhai"><div class="gQh">ĐẢNG CỘNG SẢN VIỆT NAM</div><div class="gGach"></div>'+
+   '<div class="gNgay">'+at(D.cfg.diadanh||"")+', '+at(ngayVN(c.ngay))+'</div></div></div>';
+  h+='<div class="gTen"><b>PHIẾU CHẤM ĐIỂM</b><span>chất lượng kỳ sinh hoạt chi bộ '+
+   at(String(c.loai||"").toLowerCase())+' tháng '+hai(c.thang)+' năm '+namCua(c.ngay)+'</span><div class="gGach2"></div></div>';
+  h+='<p class="kdong gNghieng">Khung tiêu chí theo Hướng dẫn số 42-HD/BTCTW, ngày 28/10/2025 của Ban Tổ chức Trung ương.</p>';
+  h+='<table class="bg"><tr><th style="width:8%">TT</th><th>Nội dung tiêu chí</th><th style="width:16%">Điểm tối đa</th><th style="width:16%">Điểm chấm</th></tr>';
+  KHUNG.forEach(function(x,i){
+    h+='<tr><td style="text-align:center">'+hai(i+1)+'</td><td>'+at(x.t)+'</td>'+
+     '<td style="text-align:center">'+x.d+'</td><td style="text-align:center">'+(+c.d[x.k]||0)+'</td></tr>';
+  });
+  h+='<tr><td></td><td><b>Tổng cộng</b></td><td style="text-align:center"><b>100</b></td>'+
+   '<td style="text-align:center"><b>'+t+'</b></td></tr></table>';
+  h+='<p class="kdong"><b>Xếp loại: '+at(xepLoai(t))+'</b> (tốt từ 90 điểm trở lên; khá từ 70 đến dưới 90; trung bình từ 50 đến dưới 70; kém dưới 50).</p>';
+  if(dem(c.ghichu))h+='<p><b>Nhận xét: </b>'+at(c.ghichu)+'</p>';
+  h+='<div class="gKy"><div class="gNguoiKy" style="flex:1"><div class="qh" style="visibility:hidden">.</div><div class="cv">NGƯỜI CHẤM</div><div class="ht"></div></div>'+
+   '<div class="gNguoiKy"><div class="qh">'+(D.cfg.loaihinh==="ĐU"?"T/M ĐẢNG UỶ":"T/M CHI BỘ")+
+   '</div><div class="cv">BÍ THƯ</div><div class="ht">'+at(D.cfg.bithu||"")+'</div></div></div></div>';
+  return h;
+}
+
+/* ===== SỔ VĂN BẢN ===== */
+function veSo(){
+  if(!D.vb.length)return '<div class="the"><h3>Sổ văn bản</h3><p>Chưa có văn bản nào được lưu. '+
+   'Mỗi văn bản soạn xong bấm Lưu vào sổ là vào đây, lần sau mở ra sửa hoặc in lại.</p>'+
+   '<div class="hangNut"><button class="nut" onclick="doiTrang(\'soan\')">Soạn văn bản đầu tiên</button></div></div>';
+  var h='<div class="the"><h3>Sổ văn bản chi bộ</h3><p>Nhiệm kỳ '+at(D.cfg.nhiemky||"")+' · '+D.vb.length+' văn bản</p>';
+  D.vb.slice().sort(function(a,b){return (b.ngay||"").localeCompare(a.ngay||"")}).forEach(function(x){
+    var m=MAU[x.loai],mk=mucVanBan(x.diem||0,x.loiNang||0);
+    h+='<div class="hang"><div class="t"><b>'+(m.khongSo?at(m.nhan):"Số "+hai(x.so)+"-"+at(m.kh)+"/"+at(D.cfg.loaihinh||"CB"))+
+     '</b><small>'+at(m.ten||m.nhan)+(dem(x.ty)?" · "+at(x.ty):"")+' · '+at(ngayVN(x.ngay))+'</small></div>'+
+     '<span class="nhan '+mk.c+'">'+(x.diem||0)+'</span>'+
+     '<button class="nut xam nho" onclick="moLai(\''+x.id+'\')">Mở</button>'+
+     '<button class="nut xam nho" onclick="xoaVb(\''+x.id+'\')">✕</button></div>';
+  });
+  return h+'</div>';
+}
+function xoaVb(id){
+  moHop("Xoá văn bản này","<p style='font-size:14px'>Văn bản sẽ bị xoá khỏi sổ, không lấy lại được.</p>",
+   '<button class="nut xam" onclick="dongHop()">Thôi</button><button class="nut" onclick="xoaVbThat(\''+id+'\')">Xoá</button>');
+}
+function xoaVbThat(id){
+  D.vb=D.vb.filter(function(x){return x.id!==id});luu();daLuu();dongHop();bao("Đã xoá");ve();
+}
+/* ===== CẨM NANG ===== */
+var CANCU=[
+ ["Quy định số 399-QĐ/TW","ngày 09/01/2026 của Ban Bí thư về thể loại, thẩm quyền ban hành và thể thức văn bản của Đảng. Gồm 5 phần, 19 điều, thay thế Quy định 66-QĐ/TW năm 2017 và Quy định 223-QĐ/TW năm 2020."],
+ ["Hướng dẫn số 05-HD/VPTW","ngày 27/5/2026 của Văn phòng Trung ương Đảng về thể thức và kỹ thuật trình bày văn bản của Đảng, cho cả văn bản giấy và văn bản điện tử. Thay thế Hướng dẫn 36-HD/VPTW năm 2018."],
+ ["Chỉ thị số 50-CT/TW và Hướng dẫn số 42-HD/BTCTW","Hướng dẫn ngày 28/10/2025 của Ban Tổ chức Trung ương về tiếp tục đổi mới và nâng cao chất lượng sinh hoạt chi bộ. Thay thế Hướng dẫn 12-HD/BTCTW năm 2018."],
+ ["Quy định số 01-QĐ/TW","ngày 03/02/2026 của Bộ Chính trị về chế độ đảng phí, hiệu lực từ 01/02/2026, thay thế chế độ đảng phí ban hành kèm Quyết định 342-QĐ/TW năm 2010."],
+ ["Quy định số 208-QĐ/TW","ngày 26/7/2026 của Ban Chấp hành Trung ương Đảng về thi hành Điều lệ Đảng."],
+ ["Quy định số 366-QĐ/TW và Hướng dẫn số 43-HD/BTCTW","về kiểm điểm, đánh giá, xếp loại chất lượng hằng năm đối với tập thể, cá nhân; bổ sung bởi Hướng dẫn số 02-HD/BTCTW ngày 22/5/2026 về đánh giá định kỳ hằng quý."]
+];
+var COCHU=[
+ ["Tiêu đề Đảng Cộng sản Việt Nam","In hoa, đứng, đậm","15"],
+ ["Tên cơ quan cấp trên trực tiếp","In hoa, đứng","14"],
+ ["Tên cơ quan ban hành","In hoa, đứng, đậm","14"],
+ ["Số và ký hiệu","In thường, đứng","14"],
+ ["Địa danh, ngày tháng năm","In thường, nghiêng","14"],
+ ["Tên loại văn bản","In hoa, đứng, đậm","15 - 16"],
+ ["Trích yếu nội dung","In thường, đứng, đậm","14 - 15"],
+ ["Trích yếu của công văn","In thường, nghiêng","12"],
+ ["Nội dung văn bản","In thường, đứng","14 - 15"],
+ ["Quyền hạn người ký","In hoa, đứng, đậm","14"],
+ ["Chức vụ người ký","In hoa, đứng","14"],
+ ["Họ tên người ký","In thường, đứng, đậm","14"],
+ ["Từ Nơi nhận","In thường, đứng, gạch chân","14"],
+ ["Tên nơi nhận","In thường, đứng","12"]
+];
+var DANGPHI=[
+ ["Đảng viên thuộc diện tham gia bảo hiểm xã hội bắt buộc","1% tiền lương làm căn cứ đóng bảo hiểm xã hội của tháng trước liền kề"],
+ ["Đang nghỉ ốm đau, thai sản theo chế độ bảo hiểm xã hội","1% khoản trợ cấp do cơ quan bảo hiểm xã hội chi trả"],
+ ["Đảng viên hưởng lương hưu","0,5% mức lương hưu"],
+ ["Không thuộc diện đóng bảo hiểm xã hội bắt buộc, chưa đủ tuổi nghỉ hưu","0,3% mức lương tối thiểu tháng theo vùng nơi sinh hoạt đảng, áp dụng từ 01/01/2026 đến 31/12/2027; từ 01/01/2028 là 0,5%"],
+ ["Đã đủ tuổi nghỉ hưu nhưng chưa hưởng lương hưu","0,2% mức lương tối thiểu tháng theo vùng, áp dụng đến 31/12/2027; từ 01/01/2028 là 0,3%"],
+ ["Đảng viên là học sinh, sinh viên","5.000 đồng một tháng"]
+];
+function veCam(){
+  var h='<div class="the"><h3>Căn cứ đang áp dụng</h3><p>Cập nhật đến tháng 01 năm 2027</p>';
+  CANCU.forEach(function(x){
+    h+='<div style="padding:10px 0;border-top:1px solid var(--vien)"><b style="font-size:13.5px">'+at(x[0])+'</b>'+
+     '<div style="font-size:12.5px;color:#5d524c;margin-top:2px">'+at(x[1])+'</div></div>';
+  });
+  h+='</div>';
+
+  h+='<div class="the"><h3>Tám thành phần bắt buộc của một văn bản</h3>'+
+   '<p>Thiếu một thành phần là văn bản sai thể thức</p><ol style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.75">'+
+   ['Tiêu đề Đảng Cộng sản Việt Nam','Tên cơ quan ban hành văn bản','Số và ký hiệu văn bản',
+    'Địa danh và ngày, tháng, năm ban hành','Tên loại và trích yếu nội dung','Nội dung văn bản',
+    'Quyền hạn, chức vụ, họ tên và chữ ký của người có thẩm quyền','Dấu của cơ quan ban hành văn bản']
+   .map(function(x){return '<li>'+at(x)+'</li>'}).join("")+'</ol>'+
+   '<div class="nhacnho" style="margin-top:10px">Công văn không ghi tên loại. Trích yếu của công văn đặt dưới số và ký hiệu, in nghiêng cỡ 12.</div></div>';
+
+  h+='<div class="the"><h3>Kỹ thuật trình bày</h3><p>Theo Hướng dẫn 05-HD/VPTW</p>'+
+   '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.75">'+
+   '<li>Khổ giấy A4, in theo chiều dọc. Bảng biểu được phép in ngang.</li>'+
+   '<li>Lề trên 20 mm, lề dưới 20 mm, lề trái 30 mm, lề phải 15 mm. In hai mặt thì mặt sau lề trái 15 mm, lề phải 30 mm.</li>'+
+   '<li>Phông chữ Times New Roman, bộ mã Unicode theo TCVN 6909:2001, màu đen.</li>'+
+   '<li>Nội dung dàn đều hai lề, đầu dòng lùi vào khoảng 10 mm, cách đoạn tối thiểu 6 pt.</li>'+
+   '<li>Số trang là chữ số Ả Rập, đặt giữa trang, cách mép trên 10 mm, trang đầu không hiển thị số.</li>'+
+   '<li>Số văn bản ghi liên tục từ 01 cho mỗi tên loại trong một nhiệm kỳ cấp uỷ, số nhỏ hơn 10 phải có số 0 đứng trước.</li>'+
+   '<li>Ký hiệu cơ quan: chi bộ là CB, đảng uỷ cơ sở là ĐU. Giữa số và ký hiệu loại văn bản dùng gạch nối, giữa ký hiệu loại văn bản và ký hiệu cơ quan dùng gạch chéo.</li>'+
+   '<li>Ngày dưới 10 và tháng dưới 3 phải thêm số 0 phía trước, viết đủ chữ ngày, tháng, năm.</li>'+
+   '</ul><table class="banglv" style="margin-top:10px"><tr><th>Thành phần</th><th>Kiểu chữ</th><th>Cỡ</th></tr>'+
+   COCHU.map(function(x){return '<tr><td>'+at(x[0])+'</td><td>'+at(x[1])+'</td><td style="text-align:center">'+at(x[2])+'</td></tr>'}).join("")+
+   '</table></div>';
+
+  h+='<div class="the"><h3>Một kỳ sinh hoạt đúng chuẩn</h3><p>Theo Hướng dẫn 42-HD/BTCTW</p>'+
+   '<h4 style="font-size:13px;margin:8px 0 4px;color:#53463f">Trước buổi sinh hoạt</h4>'+
+   '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7">'+
+   '<li>Bí thư phân công người soạn nội dung và dự thảo nghị quyết.</li>'+
+   '<li>Chi uỷ họp thống nhất nội dung và định hướng thảo luận.</li>'+
+   '<li>Báo thời gian, địa điểm, nội dung cho đảng viên và cấp uỷ viên cấp trên theo dõi.</li>'+
+   '<li>Gửi tài liệu cho đảng viên trước ít nhất 01 ngày.</li></ul>'+
+   '<h4 style="font-size:13px;margin:10px 0 4px;color:#53463f">Trong buổi sinh hoạt</h4>'+
+   '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7">'+
+   '<li>Mở đầu: nêu lý do, cử thư ký, điểm danh, báo cáo đảng phí, thông qua chương trình.</li>'+
+   '<li>Bí thư báo cáo nội dung đã chuẩn bị, đánh giá việc thực hiện nhiệm vụ của đảng viên.</li>'+
+   '<li>Bí thư định hướng thảo luận, đảng viên phát biểu, tự phê bình và phê bình.</li>'+
+   '<li>Tổng hợp ý kiến, phân công nhiệm vụ kèm thời hạn, kết luận và thông qua nghị quyết.</li>'+
+   '<li>Tự đánh giá chất lượng buổi sinh hoạt, thư ký trình bày biên bản.</li></ul>'+
+   '<div class="nhacnho" style="margin-top:10px">Thời lượng tối thiểu 90 phút. Ghép sinh hoạt chuyên đề với thường kỳ trong một buổi thì tối thiểu 120 phút. '+
+   'Sinh hoạt chuyên đề ít nhất mỗi quý một lần. Sau buổi sinh hoạt 02 ngày phải hoàn thiện, ban hành báo cáo, kết luận hoặc nghị quyết.</div></div>';
+
+  h+='<div class="the"><h3>Mức đóng đảng phí</h3><p>Theo Quy định 01-QĐ/TW, hiệu lực từ 01/02/2026</p>'+
+   '<table class="banglv"><tr><th>Đối tượng</th><th>Mức đóng</th></tr>'+
+   DANGPHI.map(function(x){return '<tr><td>'+at(x[0])+'</td><td>'+at(x[1])+'</td></tr>'}).join("")+'</table>'+
+   '<div class="nhacnho" style="margin-top:10px">Đảng viên từ đủ 50 năm tuổi đảng trở lên được miễn đóng đảng phí. '+
+   'Trường hợp khó khăn khác, nếu có đơn đề nghị thì được xem xét miễn hoặc giảm 30%, 50%, 70% mức đóng. '+
+   'Khuyến khích đảng viên tự nguyện đóng cao hơn mức quy định.</div></div>';
+  h+='<div class="the" style="text-align:center"><h3>Bí thư 3 đúng</h3>'+
+   '<p style="margin-bottom:0">Đúng thể thức · Đủ nội dung · Đúng thời gian<br>'+
+   'Soạn xong là soát, soát xong mới in. Số liệu nằm trong máy của chi bộ.</p></div>';
+  return h;
+}
+
+/* ===== CÀI ĐẶT ===== */
+function ghiCfg(k,gt){D.cfg[k]=gt;danhDau();veTren();if(k==="loaihinh"||k==="chibo"||k==="dangbo")ve()}
+function veCaiDat(){
+  var c=D.cfg;
+  var o=function(k,n,g,kieu){
+    return '<label class="o"><span>'+at(n)+'</span><input type="'+(kieu||"text")+'" value="'+at(c[k]||"")+
+      '" oninput="ghiCfg(\''+k+'\',this.value)">'+(g?'<div class="goiy">'+at(g)+'</div>':"")+'</label>'};
+  var h='<div class="the"><h3>Thông tin chi bộ</h3><p>Điền một lần, mọi văn bản lấy theo đây</p>'+
+   '<label class="o"><span>Loại hình tổ chức</span><select onchange="ghiCfg(\'loaihinh\',this.value)">'+
+   [["CB","Chi bộ (ký hiệu CB)"],["ĐU","Đảng uỷ cơ sở (ký hiệu ĐU)"]].map(function(x){
+     return '<option value="'+x[0]+'"'+(c.loaihinh===x[0]?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select></label>'+
+   '<div class="luoi doi">'+
+   o("dangbo","Tên đảng bộ cấp trên trực tiếp","Ghi ở dòng trên cùng bên trái văn bản")+
+   o("chibo","Tên chi bộ ban hành văn bản","Ví dụ: Chi bộ thôn xx")+
+   o("diadanh","Địa danh","Tên đơn vị hành chính nơi chi bộ đặt trụ sở, ví dụ: Xã xx")+
+   o("nhiemky","Nhiệm kỳ cấp uỷ","Số văn bản đánh liên tục trong một nhiệm kỳ")+
+   o("bithu","Họ tên bí thư","Người ký văn bản")+
+   o("phobithu","Họ tên phó bí thư")+
+   o("thuky","Người thường làm thư ký")+
+   o("sodv","Tổng số đảng viên","","number")+
+   '</div>'+
+   '<label class="o"><span>Nơi nhận mặc định</span><textarea style="min-height:74px" oninput="ghiCfg(\'noinhan\',this.value)">'+
+   at(c.noinhan||"")+'</textarea><div class="goiy">Mỗi nơi nhận một dòng, dòng cuối là Lưu chi bộ</div></label>'+
+   '<div class="hangNut"><button class="nut" onclick="luuTay()">Lưu vào máy</button></div></div>';
+
+  h+='<div class="the"><h3>Số liệu của chi bộ</h3>'+
+   '<p>Toàn bộ số liệu nằm trong máy này, không gửi đi đâu. Nên sao lưu mỗi quý một lần.</p>'+
+   '<div class="hangNut"><button class="nut phu" onclick="xuatTep()">Sao lưu ra tệp</button>'+
+   '<button class="nut phu" onclick="chonTep()">Phục hồi từ tệp</button>'+
+   '<button class="nut xam" onclick="xoaHet()">Xoá hết số liệu</button></div>'+
+   '<input type="file" id="tepNhap" accept="application/json,.json" style="display:none" onchange="nhapTep(this)">'+
+   '<div class="nhacnho" style="margin-top:10px">Danh sách đảng viên và số liệu quản lý không đưa lên mạng. '+
+   'Trang này chạy được cả khi máy không có mạng.</div></div>';
+  return h;
+}
+function xuatTep(){
+  var t=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(t);
+  a.download="so-bi-thu-"+(D.cfg.chibo||"chi-bo").replace(/\s+/g,"-").toLowerCase()+".json";
+  document.body.appendChild(a);a.click();a.remove();bao("Đã tải tệp sao lưu");
+}
+function chonTep(){$("#tepNhap").click()}
+function nhapTep(el){
+  var f=el.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(r.result);
+    if(!o.cfg)throw 0;D.cfg=o.cfg;D.vb=o.vb||[];D.cd=o.cd||[];
+    luu();daLuu();bao("Đã phục hồi số liệu");ve()}catch(e){bao("Tệp không đúng định dạng")}};
+  r.readAsText(f);el.value="";
+}
+function xoaHet(){
+  moHop("Xoá hết số liệu","<p style='font-size:14px'>Toàn bộ văn bản và kỳ chấm điểm trong máy sẽ bị xoá. Nên sao lưu ra tệp trước.</p>",
+   '<button class="nut xam" onclick="dongHop()">Thôi</button><button class="nut" onclick="xoaHetThat()">Xoá hết</button>');
+}
+function xoaHetThat(){var m=macDinh();D.cfg=m.cfg;D.vb=[];D.cd=[];luu();daLuu();dongHop();bao("Đã xoá");doiTrang("tongquan")}
+
+/* ===== BÀN LÀM VIỆC ===== */
+function veTongQuan(){
+  var vbNk=D.vb.filter(function(x){return x.nk===D.cfg.nhiemky}).length;
+  var loi=D.vb.filter(function(x){return (x.loiNang||0)>0}).length;
+  var ky=D.cd.length,diem=ky?tongCham(D.cd[0]):0;
+  var h='<div class="luoi doi" style="margin-bottom:12px">'+
+   oSo("Văn bản trong nhiệm kỳ",vbNk,"đã lưu vào sổ")+
+   oSo("Kỳ sinh hoạt đã chấm",ky,ky?"gần nhất "+diem+" điểm, "+xepLoai(diem).toLowerCase():"chưa chấm kỳ nào")+
+   oSo("Văn bản còn lỗi phải sửa",loi,loi?"mở lại và sửa trước khi nộp":"không còn văn bản nào")+
+   oSo("Thời lượng tối thiểu","90","phút một kỳ sinh hoạt")+
+   '</div>';
+  h+='<div class="the"><h3>Làm ngay</h3>'+
+   '<div class="hangNut"><button class="nut" onclick="moMau(\'nq\')">Nghị quyết sinh hoạt tháng</button>'+
+   '<button class="nut phu" onclick="moMau(\'bb\')">Biên bản sinh hoạt</button>'+
+   '<button class="nut phu" onclick="moCham()">Chấm điểm kỳ sinh hoạt</button></div></div>';
+  h+='<div class="the"><h3>Trước khi vào buổi sinh hoạt</h3>'+
+   '<p>Bốn việc chi uỷ phải làm, theo Hướng dẫn 42-HD/BTCTW</p>'+
+   '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.8">'+
+   '<li>Phân công người soạn nội dung và dự thảo nghị quyết.</li>'+
+   '<li>Họp chi uỷ thống nhất nội dung, định hướng thảo luận.</li>'+
+   '<li>Báo cho đảng viên và cấp uỷ viên cấp trên theo dõi chi bộ.</li>'+
+   '<li>Gửi tài liệu cho đảng viên trước ít nhất 01 ngày.</li></ul>'+
+   '<div class="nhacnho" style="margin-top:10px">Sau buổi sinh hoạt 02 ngày phải ban hành nghị quyết hoặc kết luận. '+
+   'Soạn trong mục Soạn văn bản, máy sẽ soát lại trước khi in.</div></div>';
+  if(D.vb.length){
+    h+='<div class="the"><h3>Văn bản gần đây</h3>';
+    D.vb.slice(0,4).forEach(function(x){
+      var m=MAU[x.loai],mk=mucVanBan(x.diem||0,x.loiNang||0);
+      h+='<div class="hang"><div class="t"><b>'+at(m.nhan)+'</b><small>'+at(ngayVN(x.ngay))+'</small></div>'+
+       '<span class="nhan '+mk.c+'">'+(x.diem||0)+'</span>'+
+       '<button class="nut xam nho" onclick="moLai(\''+x.id+'\')">Mở</button></div>';
+    });
+    h+='</div>';
+  }
+  return h;
+}
+function oSo(n,v,g){return '<div class="oSo"><div class="n">'+at(n)+'</div><div class="v">'+at(v)+'</div><div class="g">'+at(g)+'</div></div>'}
+
+/* ===== KHỞI ĐỘNG ===== */
+doc();ve();
+
+</script>
+</body>
+</html>
