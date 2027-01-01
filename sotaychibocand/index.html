@@ -377,6 +377,24 @@ function lucNao(s){var d=new Date(s);if(isNaN(d))return "";
 function banhMi(t){var e=$("#banh-mi");e.textContent=t;e.classList.add("hien");
   clearTimeout(banhMi.t);banhMi.t=setTimeout(function(){e.classList.remove("hien")},2400)}
 
+/* ---------- mã khai báo gửi về chi bộ ---------- */
+function b64(s){var b=new TextEncoder().encode(s),t="",i;
+  for(i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);
+  return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64g(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");
+  var b=atob(s),u=new Uint8Array(b.length),i;
+  for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  return new TextDecoder().decode(u)}
+function maKhai(o){ return b64(JSON.stringify([o.name,o.birth,o.joined,o.group,o.rate])) }
+function giaiKhai(m){
+  try{ var a=JSON.parse(b64g(m.trim()));
+    if(!Array.isArray(a)||a.length<5||!a[0])return null;
+    return {name:String(a[0]).slice(0,60),birth:Number(a[1])||0,joined:String(a[2]||""),
+            group:String(a[3]||"Sĩ quan"),rate:Math.max(0,Number(a[4])||0)};
+  }catch(e){ return null }
+}
+function lienKetKhai(o){ return location.origin+location.pathname+"#kb="+maKhai(o) }
+
 /* ---------- kho dữ liệu: nằm trong máy ---------- */
 var K_DEM="sotaychibo-cand";
 
@@ -568,7 +586,7 @@ function khop(o){return JSON.stringify(Object.values(o)).toLocaleLowerCase("vi")
 function trangDangVien(){
   var hang=dl.members.filter(function(m){return khop(m)&&(!loc||m.group===loc)});
   return dauTrang("Danh sách đảng viên","Hồ sơ, đối tượng và tuổi Đảng của từng đồng chí",
-    quyen?'<button class="nut chinh" data-them="members">+ Thêm đảng viên</button>':"")+
+    '<button class="nut" id="nut-nhan">Nhận phiếu khai</button> <button class="nut chinh" data-them="members">+ Thêm đảng viên</button>')+
     the("Hồ sơ đảng viên · "+hang.length+"/"+dl.members.length,
       congCu("Tìm theo tên, mã đảng viên…",hopLoc([["","Tất cả đối tượng"],["Sĩ quan","Sĩ quan"],["Hạ sĩ quan","Hạ sĩ quan"],["Công nhân công an","Công nhân công an"],["Hưu trí","Hưu trí"]]))+
       bang(["Mã","Họ và tên","Năm sinh","Ngày vào Đảng","Tuổi Đảng","Đối tượng","Mức thu/tháng","Thao tác"],
@@ -694,20 +712,84 @@ function trangCaiDat(){
       '<div class="phu" style="margin-top:8px">Dữ liệu chính nằm trên mạng. Bản JSON chỉ để giữ thêm một bản cho chắc.</div>');
 }
 
+function trangKhaiBao(){
+  var m=(dl.settings.khaiTam||{});
+  var o=[["name","Họ và tên","text"],["birth","Năm sinh","number"],["joined","Ngày vào Đảng","date"],
+    ["rate","Mức đảng phí mỗi tháng (đồng)","number"]];
+  return dauTrang("Phiếu khai của đảng viên","Đồng chí tự điền rồi gửi về chi bộ, không phải nộp giấy")+
+    the("Thông tin cá nhân",
+      '<div class="ghi-chu">Chi bộ dán một mã QR ở phòng sinh hoạt. Đồng chí quét mã, mở phiếu này, điền xong bấm gửi. '+
+      'Máy tạo một liên kết riêng, gửi qua Zalo cho đồng chí bí thư, bí thư bấm vào là tên đồng chí vào sổ. '+
+      'Thông tin không đi qua máy chủ nào.</div>'+
+      '<form id="form-khai"><div class="luoi2">'+
+      o.map(function(k){
+        var v=m[k[0]]!=null?m[k[0]]:(k[2]==="date"?"":"");
+        return '<label class="o">'+k[1]+'<input name="'+k[0]+'" type="'+k[2]+'" required'+
+          (k[2]==="number"?' min="0" inputmode="numeric"':"")+' value="'+esc(v)+'"></label>'}).join("")+
+      '<label class="o">Đối tượng<select name="group">'+
+        ["Sĩ quan","Hạ sĩ quan","Công nhân công an","Hưu trí"].map(function(g){
+          return '<option'+(m.group===g?" selected":"")+">"+g+"</option>"}).join("")+'</select></label>'+
+      '</div><button class="nut chinh">Tạo liên kết gửi chi bộ</button></form>')+
+    '<div id="o-ket-qua"></div>';
+}
+function hienKetQua(o){
+  var lk=lienKetKhai(o);
+  $("#o-ket-qua").innerHTML=the("Gửi về chi bộ",
+    '<div class="ghi-chu">Bấm Gửi qua Zalo rồi chọn đồng chí bí thư. Nếu máy không mở được Zalo thì bấm Sao chép rồi dán vào tin nhắn.</div>'+
+    '<p style="word-break:break-all;font-size:12.5px;color:var(--mo);background:rgba(0,0,0,.3);padding:10px 12px;border-radius:10px">'+esc(lk)+'</p>'+
+    '<div class="cong-cu" style="margin-top:12px"><button class="nut chinh" id="nut-gui">Gửi qua Zalo</button>'+
+    '<button class="nut" id="nut-chep">Sao chép liên kết</button></div>',
+    esc(o.name)+" · "+esc(o.group)+" · mức thu "+so(o.rate)+" đ");
+  $("#nut-gui").onclick=function(){
+    if(navigator.share)navigator.share({title:"Phiếu khai đảng viên",text:"Phiếu khai của "+o.name,url:lk})["catch"](function(){});
+    else { chep(lk); banhMi("Máy không mở được Zalo. Đã sao chép liên kết, dán vào tin nhắn giúp tôi.") }
+  };
+  $("#nut-chep").onclick=function(){ chep(lk); banhMi("Đã sao chép liên kết") };
+  $("#o-ket-qua").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function chep(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t)["catch"](function(){});
+  else{ var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select();
+    try{document.execCommand("copy")}catch(e){} a.remove() }
+}
+/* nhận khai báo: một hoặc nhiều mã cùng lúc */
+function nhanKhai(ds){
+  var them=0, sua=0;
+  ds.forEach(function(x){
+    var m=String(x).trim(); if(!m)return;
+    var i=m.indexOf("#kb="); if(i>=0)m=m.slice(i+4);
+    var o=giaiKhai(m); if(!o)return;
+    var cu=dl.members.filter(function(y){return y.name.toLocaleLowerCase("vi")===o.name.toLocaleLowerCase("vi")&&y.joined===o.joined})[0];
+    if(cu){ cu.birth=o.birth; cu.group=o.group; cu.rate=o.rate; sua++ }
+    else { o.id="ĐV"+String(dl.members.length+1).padStart(2,"0")+ma().slice(0,2); o.pay=Array(12).fill(0);
+      dl.members.push(o); them++ }
+  });
+  if(them||sua){ danhDau(); ve(); banhMi("Đã nhận "+them+" phiếu mới"+(sua?", cập nhật "+sua+" phiếu":"")) }
+  else banhMi("Không đọc được mã khai báo nào");
+  return them+sua;
+}
+function moNhan(san){
+  $("#than-khoa").innerHTML='<div class="ghi-chu">Dán liên kết hoặc mã khai báo của đảng viên vào đây. Nhiều người thì mỗi người một dòng, máy tổng hợp một lượt.</div>'+
+    '<label class="o">Mã khai báo<textarea id="o-nhan" rows="7" placeholder="Dán vào đây, mỗi đồng chí một dòng">'+esc(san||"")+'</textarea></label>';
+  $("#ht-khoa").querySelector("h2").textContent="Nhận phiếu khai của đảng viên";
+  $("#luu-khoa").textContent="Thêm vào sổ"; $("#luu-khoa").dataset.viec="nhan";
+  $("#ht-khoa").showModal();
+}
+
 /* ---------- menu ---------- */
 var MENU=[["dashboard","▦","Tổng quan"],["members","♟","Đảng viên"],["fees","₫","Đảng phí"],
   ["reports","▤","Báo cáo"],["checks","✓","Kiểm tra"],["meetings","◷","Sinh hoạt"],
-  ["age","★","Tuổi Đảng"],["tasks","☷","Nhiệm vụ"],["settings","⚙","Cài đặt"]];
+  ["age","★","Tuổi Đảng"],["tasks","☷","Nhiệm vụ"],["khai","✎","Khai báo"],["settings","⚙","Cài đặt"]];
 var DUOI=[["dashboard","▦","Tổng quan"],["members","♟","Đảng viên"],["fees","₫","Đảng phí"],
   ["meetings","◷","Sinh hoạt"],["__menu","☰","Thêm"]];
 var VE={dashboard:trangTongQuan,members:trangDangVien,fees:trangDangPhi,reports:trangBaoCao,
-  checks:trangKiemTra,meetings:trangSinhHoat,age:trangTuoiDang,tasks:trangNhiemVu,settings:trangCaiDat};
+  checks:trangKiemTra,meetings:trangSinhHoat,age:trangTuoiDang,tasks:trangNhiemVu,khai:trangKhaiBao,settings:trangCaiDat};
 
 function ve(){
   $("#menu").innerHTML=MENU.map(function(m){return '<button data-trang="'+m[0]+'"'+(m[0]===trang?' class="chon"':"")+
     '><span class="bt">'+m[1]+"</span>"+m[2]+"</button>"}).join("");
   $("#day-duoi").innerHTML=DUOI.map(function(m){return '<button data-trang="'+m[0]+'"'+
-    ((m[0]===trang||(m[0]==="__menu"&&["reports","checks","age","tasks","settings"].indexOf(trang)>=0))?' class="chon"':"")+
+    ((m[0]===trang||(m[0]==="__menu"&&["reports","checks","age","tasks","khai","settings"].indexOf(trang)>=0))?' class="chon"':"")+
     '><span class="bt">'+m[1]+"</span>"+m[2]+"</button>"}).join("");
   $("#ten-don-vi").textContent=(dl.settings.org||"CHI BỘ").toUpperCase();
   $("#duong-dan").textContent=(MENU.filter(function(m){return m[0]===trang})[0]||MENU[0])[2];
@@ -761,6 +843,8 @@ $("#form-sua").addEventListener("submit",function(e){
 
 /* ---------- logo và khẩu hiệu ---------- */
 function moKhoa(){
+  $("#ht-khoa").querySelector("h2").textContent="Logo và khẩu hiệu";
+  $("#luu-khoa").textContent="Lưu"; $("#luu-khoa").dataset.viec="";
   $("#than-khoa").innerHTML=
     '<div class="ghi-chu">Chọn tệp ảnh logo của đơn vị. Ảnh được thu nhỏ còn 256 điểm ảnh rồi lưu trong máy này.</div>'+
     '<label class="o">Tệp logo<input type="file" id="o-logo" accept="image/*"></label>'+
@@ -788,6 +872,10 @@ function thuNhoAnh(tep,xong){
   r.readAsDataURL(tep);
 }
 $("#luu-khoa").addEventListener("click",function(){
+  if(this.dataset.viec==="nhan"){
+    var t=($("#o-nhan").value||"").split(/[\n\r]+/);
+    $("#ht-khoa").close(); this.dataset.viec=""; nhanKhai(t); return;
+  }
   var kh=($("#o-kh").value||"").trim(), f=$("#o-logo").files[0];
   dl.settings.khauhieu=kh;
   if(!f){ danhDau(); $("#ht-khoa").close(); ve(); banhMi("Đã lưu"); return }
@@ -830,6 +918,11 @@ function gan(){
     d.opening=Math.max(0,Number(d.opening)||0); Object.assign(dl.settings,d); danhDau(); ve(); banhMi("Đã lưu thông tin đơn vị")};
 
   var nk=$("#nut-khoa"); if(nk)nk.onclick=moKhoa;
+  var nn=$("#nut-nhan"); if(nn)nn.onclick=function(){moNhan("")};
+  var fk=$("#form-khai"); if(fk)fk.onsubmit=function(e){e.preventDefault();
+    var d={}; new FormData(e.target).forEach(function(v,n){d[n]=v});
+    d.birth=Number(d.birth)||0; d.rate=Math.max(0,Number(d.rate)||0);
+    dl.settings.khaiTam=d; luuDem(); hienKetQua(d)};
   var tl=$("#nut-tai-lai"); if(tl)tl.onclick=function(){
     if(choLuu&&!confirm("Còn thay đổi chưa lưu lên mạng. Tải lại sẽ mất phần đó. Vẫn tải lại?"))return;
     choLuu=false; tai().then(ve)};
@@ -882,6 +975,20 @@ window.addEventListener("beforeunload",function(e){if(choLuu){e.preventDefault()
 
 
 quyen=true;
+function xuLyHash(){
+  var h=location.hash||"";
+  if(h.indexOf("#kb=")!==0)return;
+  var m=h.slice(4), o=giaiKhai(m);
+  history.replaceState(null,"",location.pathname);
+  if(!o){ banhMi("Mã khai báo không đọc được"); return }
+  setTimeout(function(){
+    if(confirm("Nhận phiếu khai của đồng chí "+o.name+"?\n\nNăm sinh: "+o.birth+
+      "\nNgày vào Đảng: "+ng(o.joined)+"\nĐối tượng: "+o.group+"\nMức thu: "+so(o.rate)+" đ"))
+      nhanKhai([m]);
+  },350);
+}
+window.addEventListener("hashchange",xuLyHash);
+xuLyHash();
 var dem=docDem(); if(dem)dl=dem;
 ve();
 tai().then(function(){ve()});
