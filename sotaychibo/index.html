@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Sổ tay Chi bộ số</title>
+<title>Sổ chi bộ 4 không</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%238c1d2c'/><text x='32' y='46' font-size='40' text-anchor='middle' fill='%23f0c33c'>★</text></svg>">
 <style>
 :root{
@@ -232,6 +232,9 @@ label.o input:focus,label.o select:focus{border-color:var(--do)}
 }
 .ban-in{display:none}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8c1118">
+<link rel="apple-touch-icon" href="bieu-192.png">
 </head>
 <body>
 <div class="app">
@@ -631,11 +634,12 @@ function trangCaiDat(){
       'Máy khác mở cùng địa chỉ thì là một quyển sổ trắng của riêng máy đó.</div>'+
       '<p style="font-size:13px;color:var(--mo)">Đổi máy hoặc bàn giao thì tải bản sao ở mục dưới, rồi nạp vào máy mới.</p>')+
     the("Sao lưu và khôi phục",
-      '<div class="cong-cu"><button class="nut" id="nut-sao-luu">Tải bản sao JSON</button>'+
+      '<div class="cong-cu"><button class="nut" id="nut-roi">Lưu để dùng khi mất mạng</button><button class="nut" id="nut-sao-luu">Tải bản sao JSON</button>'+
       (quyen?'<button class="nut" id="nut-khoi-phuc">Khôi phục từ tệp JSON</button>'+
         '<input type="file" id="tep-json" accept=".json,application/json" hidden>'+
         '<button class="nut xoa" id="nut-trang">Bắt đầu sổ trống</button>'+
         '<button class="nut xoa" id="nut-mau">Nạp lại dữ liệu mẫu</button>':"")+"</div>"+
+      '<div id="tt-roi" style="font-size:13px;margin-top:8px;line-height:1.45"></div>'+
       '<div class="phu" style="margin-top:8px">Dữ liệu chính nằm trên mạng. Bản JSON chỉ để giữ thêm một bản cho chắc.</div>');
 }
 
@@ -923,6 +927,76 @@ tai().then(function(){ve()});
 
 })();
 
+</script>
+
+<script>
+/* ===== Ban dung khi khong co mang ===== */
+(function(){
+  var KHO="sochibo4khong-v1", DS=["./","./index.html","./bieu-192.png","./bieu-512.png","./manifest.json"];
+  var xong=false;
+  function co(){ return ("caches" in window) && window.isSecureContext!==false }
+  function dangKy(){
+    if("serviceWorker" in navigator){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    }
+  }
+  function luu(){
+    if(!co())return Promise.reject();
+    return caches.open(KHO).then(function(c){
+      return Promise.all(DS.map(function(u){return c.add(u).catch(function(){})}));
+    });
+  }
+  function kiem(){
+    if(!co())return Promise.resolve(false);
+    return caches.open(KHO).then(function(c){
+      return c.match("./index.html").then(function(m){return !!m});
+    }).catch(function(){return false});
+  }
+  function sangNen(){
+    try{ var c=getComputedStyle(document.body).backgroundColor||"";
+      var m=c.match(/\d+/g); if(!m) return true;
+      return (0.299*m[0]+0.587*m[1]+0.114*m[2])>140;
+    }catch(e){ return true }
+  }
+  function mauTot(){ return sangNen()?"#1b6b46":"#95e9bd" }
+  function mauNhac(){ return sangNen()?"#b86a06":"#ffd98a" }
+  var tepRoi = (location.protocol!=="http:"&&location.protocol!=="https:");
+  function hien(){
+    var o=document.getElementById("tt-roi"); if(!o)return;
+    if(tepRoi){
+      o.textContent="Đây đã là bản rời lưu trong máy, không có mạng vẫn mở được.";
+      o.style.color=mauTot();
+      var n=document.getElementById("nut-roi"); if(n)n.style.display="none";
+      return;
+    }
+    o.textContent = xong
+      ? "Đã lưu một bản trong máy. Lần sau không có mạng vẫn mở được trang này."
+      : "Chưa lưu bản dùng khi không có mạng. Bấm nút bên trên một lần, khi máy đang có mạng.";
+    o.style.color = xong ? mauTot() : mauNhac();
+  }
+  function bam(b){
+    var cu=b.textContent; b.disabled=true; b.textContent="Đang lưu...";
+    luu().then(function(){ return kiem() }).then(function(k){
+      xong=k; b.disabled=false;
+      b.textContent = k ? "Đã lưu vào máy" : cu;
+      hien();
+      setTimeout(function(){ b.textContent=cu },2600);
+    }).catch(function(){
+      b.disabled=false; b.textContent=cu;
+      var o=document.getElementById("tt-roi");
+      if(o){o.textContent="Máy này chưa lưu được bản rời. Thử mở lại trang khi có mạng.";o.style.color=mauNhac()}
+    });
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target; while(t&&t!==document){ if(t.id==="nut-roi")break; t=t.parentNode }
+    if(!t||t===document||t.id!=="nut-roi")return;
+    e.preventDefault(); bam(t);
+  },true);
+  if(tepRoi){ hien(); setInterval(hien,1200); return }
+  dangKy();
+  kiem().then(function(k){ xong=k; hien(); if(!k) luu().then(kiem).then(function(k2){xong=k2;hien()}).catch(function(){}) });
+  setInterval(hien,1200);
+})();
 </script>
 </body>
 </html>
