@@ -285,9 +285,11 @@ label.o input:focus,label.o select:focus{border-color:var(--do)}
   <div class="ht-chan"><button type="button" class="nut" data-dong="ht-khoa">Đóng</button><button class="nut chinh" id="luu-khoa">Lưu</button></div>
 </dialog>
 <script>
-/* ===== SỔ TAY CHI BỘ SỐ — bản web dùng chung =====
-   Xem: mở link hoặc quét QR, không cần đăng nhập.
-   Sửa: mở "Chế độ quản trị", dán mã một lần trên điện thoại.           */
+/* ===== SỔ TAY CHI BỘ SỐ =====
+   Không tài khoản, không đăng nhập, không máy chủ.
+   Mã QR chỉ chứa địa chỉ trang. Số liệu nằm trong bộ nhớ của máy đang dùng.
+   Mỗi máy là một quyển sổ riêng; chuyển máy bằng tệp bản sao.
+        */
 (function(){
 "use strict";
 var LOGO_NGANH="", BT_BUALIEM="";
@@ -623,7 +625,7 @@ function trangCaiDat(){
       (quyen?'<form id="form-cd"><div class="luoi2">'+c.map(function(k){
         return '<label class="o">'+k[1]+'<input name="'+k[0]+'" type="'+k[2]+'" required value="'+esc(dl.settings[k[0]])+'"></label>'}).join("")+
         '</div><button class="nut chinh">Lưu thông tin</button></form>'
-        :'<div class="ghi-chu">Đang ở chế độ xem. Mở chế độ quản trị để sửa thông tin.</div>'+
+        :'<div class="ghi-chu">Mở mục Cài đặt để sửa thông tin.</div>'+
           bang(["Mục","Nội dung"],c.map(function(k){return [k[1],esc(dl.settings[k[0]])]}),"",false)))+
     the("Logo chi bộ",
       '<div class="ghi-chu">Gắn logo hoặc ảnh biểu trưng của chi bộ vào góc trên màn hình và trang in. Ảnh lưu ngay trong máy này, không gửi đi đâu.</div>'+
