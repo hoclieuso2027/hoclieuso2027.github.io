@@ -213,6 +213,7 @@ var K_LUU="bithu3dung";
 var K_DS="bt3d_ds", K_KHO="bt3d_k_";
 var GOC_WEB="https://hoclieuso2027.github.io/bithu/";
 var DS=[], khoHien="";
+var GIEO=null;   /* bản dựng sẵn cho đơn vị nhiều chi bộ, bản thường để trống */
 var D={cfg:{},vb:[],cd:[]},trang="tongquan",vbDang=null,cdDang=null,banDo=false;
 
 function $(s,g){return (g||document).querySelector(s)}
@@ -269,10 +270,26 @@ function doc(){
   var cu=null;
   if(!docDS()){
     try{var t=localStorage.getItem(K_LUU);if(t){var o=JSON.parse(t);if(o&&o.cfg)cu=o}}catch(e){}
-    var id=ma();
-    DS=[{id:id,ten:(cu&&cu.cfg&&cu.cfg.chibo)||macDinh().cfg.chibo}];
-    khoHien=id; luuDS();
-    if(cu){try{localStorage.setItem(K_KHO+id,JSON.stringify({cfg:cu.cfg,vb:cu.vb||[],cd:cu.cd||[]}))}catch(e){}}
+    if(!cu&&GIEO&&GIEO.ds&&GIEO.ds.length){
+      var m0=macDinh(),i0;
+      DS=[];
+      for(i0=0;i0<GIEO.ds.length;i0++){
+        var id0=ma(),c0={
+          loaihinh:GIEO.loaihinh||"CB", chibo:GIEO.ds[i0],
+          dangbo:GIEO.dangbo||"", diadanh:GIEO.diadanh||"",
+          nhiemky:GIEO.nhiemky||m0.cfg.nhiemky,
+          bithu:"", phobithu:"", thuky:"", sodv:0,
+          noinhan:GIEO.noinhan||m0.cfg.noinhan};
+        try{localStorage.setItem(K_KHO+id0,JSON.stringify({cfg:c0,vb:[],cd:[]}))}catch(e){}
+        DS.push({id:id0,ten:GIEO.ds[i0]});
+      }
+      khoHien=DS[0].id; luuDS();
+    }else{
+      var id=ma();
+      DS=[{id:id,ten:(cu&&cu.cfg&&cu.cfg.chibo)||macDinh().cfg.chibo}];
+      khoHien=id; luuDS();
+      if(cu){try{localStorage.setItem(K_KHO+id,JSON.stringify({cfg:cu.cfg,vb:cu.vb||[],cd:cu.cd||[]}))}catch(e){}}
+    }
   }
   theoDiaChi();
   var coSan=docKho(khoHien);
