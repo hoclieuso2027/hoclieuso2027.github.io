@@ -1,5 +1,5 @@
 /* Giu mot ban trong may de mo duoc khi khong co mang */
-var KHO="bithu-v1";
+var KHO="bithu-v2";
 var DS=["./","./index.html","./bieu-192.png","./bieu-512.png","./manifest.json"];
 self.addEventListener("install",function(e){
   self.skipWaiting();
