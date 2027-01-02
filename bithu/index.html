@@ -1035,13 +1035,28 @@ function veO(t,gt){
 }
 
 /* ===== DỰNG TRANG GIẤY A4 ===== */
+var CUM_LIEN=["trung học phổ thông","trung học cơ sở","tiểu học","mầm non","mẫu giáo",
+  "công an nhân dân","quân đội nhân dân","bộ đội biên phòng","cảnh sát biển",
+  "uỷ ban nhân dân","ủy ban nhân dân","hội đồng nhân dân","trung tâm y tế",
+  "dạy nghề","giáo dục thường xuyên","y tế dự phòng","nông nghiệp","xây dựng",
+  "tài chính","kế hoạch và đầu tư","văn hoá thể thao","văn hóa thể thao"];
+function giuCum(t){
+  var s=String(t||"");
+  for(var i=0;i<CUM_LIEN.length;i++){
+    var c=CUM_LIEN[i], tu=c.split(" ");
+    if(tu.length<2)continue;
+    var re=new RegExp(tu.join("[ \\u00a0]+"),"gi");
+    s=s.replace(re,function(m){return m.replace(/[ \u00a0]+/g,"\u00a0")});
+  }
+  return s;
+}
 function veGiay(vb){
   var mau=MAU[vb.loai],v=vb.v,c=D.cfg;
   var ty=mau.trichyeu?mau.trichyeu(v):"";
   var h='<div class="giay">';
   h+='<div class="gDau"><div class="gTrai">'+
-     '<div class="gCqTren">'+at((c.dangbo||"").toUpperCase())+'</div>'+
-     '<div class="gCq">'+at((c.chibo||"").toUpperCase())+'</div>'+
+     '<div class="gCqTren">'+at(giuCum((c.dangbo||"").toUpperCase()))+'</div>'+
+     '<div class="gCq">'+at(giuCum((c.chibo||"").toUpperCase()))+'</div>'+
      '<div class="gSao">*</div>';
   if(!mau.khongSo)h+='<div class="gSo">Số '+hai(vb.so)+'-'+at(mau.kh)+'/'+at(c.loaihinh||"CB")+'</div>';
   if(mau.khongTenLoai&&dem(ty))h+='<div class="gVv">V/v '+at(ty)+'</div>';
